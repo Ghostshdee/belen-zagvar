@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Намуун студи — гоо сайхны салон (жишээ сайт)</title>
+<!-- Мета таг CONFIG-оос үүсдэггүй: нэр, тайлбар солих бүрд ГАРААР засна -->
+<meta name="description" content="Үйлчилгээ, мастер, цагаа сонгоод утсаар ярихгүйгээр захиалдаг салоны сайтын жишээ. Dokay хийв.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c0d1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Намуун студи — гоо сайхны салон">
+<meta property="og:description" content="Цагаа утсаар ярихгүйгээр захиална. (Жишээ сайт)">
+<meta property="og:image" content="https://ghostshdee.github.io/belen-zagvar/salon/img/og.jpg">
+<meta property="og:locale" content="mn_MN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23231023'/%3E%3Cpath d='M7 22c5-14 9 6 14-6 1-3 3-5 5-5' stroke='%23e08a4e' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../zagvar.css">
+<style>
+  :root { --bg: #f4f0f4; --ink: #241226; --mute: #6b5a6d; --line: rgba(36, 18, 38, .11); --accent: #a63a52; --hero-ink: #fff6ee; --hero-mute: rgba(255, 240, 230, .84); --hero-bg: #1c0d1c; --glass-shade: rgba(36, 12, 36, .28);
+    --hero-shade: linear-gradient(0deg, rgba(28, 13, 28, .94), rgba(28, 13, 28, .62) 40%, rgba(28, 13, 28, .3) 66%, rgba(28, 13, 28, 0) 92%); --pos: 46% 50%; --band: linear-gradient(115deg, #ecd9e2, #fbf4f1 48%, #e6d2e4) }
+  .photo .glass { --glass: rgba(255, 238, 230, .16); --glass-ink: #fff6ee; --glass-edge: rgba(255, 236, 222, .75) }
+  @media (min-width: 900px) { :root { --hero-shade: linear-gradient(0deg, rgba(28, 13, 28, .88), rgba(28, 13, 28, .2) 46%, rgba(28, 13, 28, 0) 70%), linear-gradient(90deg, rgba(28, 13, 28, .62), rgba(28, 13, 28, 0) 58%) } }
+</style>
+<script>
+// ═══ АГУУЛГА ═══ Нэр, үнэ, үг солиход зөвхөн энэ хэсгийг засна.
+window.CONFIG = {
+  demo: 'Жишээ сайт. Нэр, үнэ, цаг нь зохиомол.',      // жинхэнэ салонд ''  болгоно
+  name: 'Намуун студи',
+  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#231023"/><path d="M7 22c5-14 9 6 14-6 1-3 3-5 5-5" stroke="#e08a4e" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>',
+  phone: '0000-0000', messenger: 'https://m.me/', map: 'https://maps.google.com/',
+  nav: [['Үйлчилгээ', '#uilchilgee'], ['Цаг захиалах', '#tsag'], ['Хаяг', '#hayag']],
+  navCta: { t: 'Цаг авах', href: '#uilchilgee', tint: 1 },
+  dock: [['Нүүр', '#top', 'home'], ['Цаг авах', '#uilchilgee', 'cal'], ['Хаяг', '#hayag', 'map']],
+  open: [10, 20], closed: [1],      // ажиллах цаг; амрах өдөр: 0 Ням, 1 Даваа …
+  people: ['Номин', 'Сараа', 'Тэмүүлэн'],
+  services: [
+    { t: 'Үс засалт', img: 'hair', min: 60, price: 35000 },
+    { t: 'Будаг, арчилгаа', img: 'bottle', min: 150, price: 120000, from: 1 },
+    { t: 'Маникюр', img: 'polish', min: 90, price: 45000 },
+    { t: 'Нүүр будалт', img: 'brush', min: 60, price: 60000 },
+    { t: 'Нүүрний арчилгаа', img: 'jar', min: 75, price: 70000 },
+    { t: 'Баярын иж бүрдэл', img: 'lipstick', min: 180, price: 150000, from: 1 },
+  ],
+  ui: { ask: 'Үнэ лавлах', book: 'Захиалах', next: 'Үргэлжлүүлэх', pickSvc: 'Үйлчилгээгээ сонгоно уу', pickTime: 'Одоо өдөр, цагаа сонгоно уу', confirm: 'Цагаа баталгаажуулах', done: 'Боллоо', doneText: 'Цаг тань бүртгэгдлээ. Өмнөх өдөр нь сануулга очно.', doneDemo: 'Жишээ сайт тул захиалга хаашаа ч илгээгдээгүй. Жинхэнэ дээр салоны утсанд мэдэгдэл очно.', copied: '',
+    demo: { call: 'Жишээ сайт. Жинхэнэ дээр салоны утас руу залгана.', chat: 'Жишээ сайт. Жинхэнэ дээр салоны Messenger нээгдэнэ.', map: 'Жишээ сайт. Жинхэнэ дээр салоны байршил нээгдэнэ.' } },
+  sections: [
+    { type: 'photo', title: 'Өөртөө зориулсан цаг', lead: 'Үйлчилгээ, мастер, цагаа сонгоод хэдхэн товшилтоор захиална.', alt: 'Зэс туяатай урт үсний давалгаа', soon: 'Хамгийн ойрын чөлөөт цаг', cta: [{ t: 'Цаг захиалах', href: '#uilchilgee', tint: 1, icon: 'cal' }, { t: 'Залгах', act: 'call', icon: 'call' }] },
+    { type: 'services', id: 'uilchilgee', title: 'Юу хийлгэх вэ?', lead: 'Үйлчилгээгээ дарахад доор нь цаг сонгох мөр гарч ирнэ.' },
+    { type: 'booking', id: 'tsag', title: 'Хэзээ ирэх вэ?', who: 'Мастер', day: 'Өдөр', time: 'Чөлөөт цаг' },
+    { type: 'why', id: 'davuu', title: 'Бидний давуу тал', items: [
+      { t: 'Хүлээхгүй', d: 'Захиалсан цагтаа ороод шууд сууна. Өмнөх өдөр нь сануулга очно.', img: 'jar', size: 'wide dark' },
+      { t: 'Нэг мастер', d: 'Дараагийн удаа мөн өөрийн мастер дээрээ захиална.', size: 'slim' },
+      { t: 'Үнэ тодорхой', d: 'Үйлчилгээ бүрийн үнэ, хугацааг ирэхээсээ өмнө мэднэ.', size: 'slim' },
+      { t: 'Цагаа сольж болно', d: 'Төлөвлөгөө өөрчлөгдвөл 3 цагийн өмнө мэдэгдээд өөр цаг авна.', img: 'brush', size: 'wide' }] },
+    { type: 'contact', id: 'hayag', title: 'Бидэн дээр ирээрэй', cta: [{ t: 'Байршил', act: 'map', icon: 'map', tint: 1 }, { t: 'Залгах', act: 'call', icon: 'call' }, { t: 'Messenger', act: 'chat', icon: 'chat' }], rows: [['Утас', '0000-0000'], ['Хаяг', 'Дархан хот, (жишээ хаяг)'], ['Мягмар – Ням', '10:00 – 20:00'], ['Даваа', 'Амарна']] },
+  ],
+  footer: 'Энэ бол жишээ сайт. Ийм сайт захиалах бол ghostshdee.github.io.',
+};
+</script>
+</head>
+<body>
+<noscript><p style="padding:24px">Энэ хуудсыг үзэхийн тулд хөтчийнхөө JavaScript-ийг асаана уу.</p></noscript>
+<script src="../zagvar.js"></script>
+</body>
+</html>

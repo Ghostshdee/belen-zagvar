@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тэнхлэг — авто сэлбэгийн дэлгүүр (жишээ сайт)</title>
+<!-- Мета таг CONFIG-оос үүсдэггүй: нэр, тайлбар солих бүрд ГАРААР засна -->
+<meta name="description" content="Машиныхаа маркийг сонгоход таарах сэлбэг нь гарч ирдэг дэлгүүрийн сайтын жишээ. Dokay хийв.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111317">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тэнхлэг — авто сэлбэгийн дэлгүүр">
+<meta property="og:description" content="Машинаа сонго, таарах сэлбэг нь гарна. (Жишээ сайт)">
+<meta property="og:image" content="https://ghostshdee.github.io/belen-zagvar/selbeg/img/og.jpg">
+<meta property="og:locale" content="mn_MN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111317'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M22 8a10 10 0 0 1 3 12' stroke='%23e0232b' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../zagvar.css">
+<style>
+  :root { --bg: #f1f2f4; --ink: #111317; --mute: #565d68; --accent: #c8121a; }
+  .bento li.dark img { width: min(56%, 330px); top: -4% }
+</style>
+<script>
+// ═══ АГУУЛГА ═══ Нэр, үнэ, үг солиход зөвхөн энэ хэсгийг засна.
+window.CONFIG = {
+  demo: 'Жишээ сайт. Нэр, үнэ, үлдэгдэл нь зохиомол.',      // жинхэнэ дэлгүүрт ''  болгоно
+  name: 'Тэнхлэг',
+  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="currentColor"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M22.5 8a10.3 10.3 0 0 1 2.6 12.4" stroke="#e0232b" stroke-width="4" fill="none"/></svg>',
+  phone: '0000-0000', messenger: 'https://m.me/', map: 'https://maps.google.com/',
+  nav: [['Сэлбэг', '#baraa'], ['Давуу тал', '#davuu'], ['Захиалга өгөх заавар', '#zaavar']],
+  navCta: { t: 'Холбогдох', href: '#hayag', tint: 1 },
+  dock: [['Нүүр', '#top', 'home'], ['Сэлбэг', '#baraa', 'grid'], ['Холбогдох', '#hayag', 'call']],
+  ui: { ask: 'Үнэ лавлах', in: 'Бэлэн', order: 'Захиалгаар', out: 'Нөөц дууссан', call: 'Залгах', chat: 'Асуух', copied: 'Асуулт чинь хуулагдлаа. Messenger-т буулгаад илгээгээрэй.',
+    msg: 'Сайн байна уу! «{t}»{car} байгаа юу?',
+    demo: { call: 'Жишээ сайт. Жинхэнэ дээр эзний утас руу залгана.', chat: 'Жишээ сайт. Жинхэнэ дээр асуулт нь бичигдсэн Messenger нээгдэнэ.', map: 'Жишээ сайт. Жинхэнэ дээр дэлгүүрийн байршил нээгдэнэ.' } },
+  fits: ['Бүх машин', 'Prius 20', 'Prius 30', 'Harrier', 'Land Cruiser 200', 'Hiace', 'Porter 2'],
+  cats: ['Бүгд', 'Тоормоз', 'Мотор', 'Цахилгаан', 'Явах эд анги'],
+  items: [
+    { t: 'Урд тоормозны наклад', cat: 'Тоормоз', img: 'p-pads', price: 85000, stock: 'in', fits: ['Prius 20', 'Prius 30', 'Harrier'], alt: ['kolodka', 'колодка'], specs: [['Багцад', '4 ширхэг'], ['Материал', 'Керамик'], ['Баталгаа', '6 сар']] },
+    { t: 'Тоормозны диск', cat: 'Тоормоз', img: 'p-disc', price: 145000, stock: 'in', fits: ['Prius 30', 'Harrier', 'Land Cruiser 200'], alt: ['disk', 'диск'], specs: [['Төрөл', 'Салхивчтай, өрөмтэй'], ['Багцад', '2 ширхэг'], ['Баталгаа', '6 сар']] },
+    { t: 'Тоормозны суппорт', cat: 'Тоормоз', img: 'p-caliper', price: 320000, stock: 'order', fits: ['Land Cruiser 200', 'Harrier'], alt: ['support', 'суппорт'], specs: [['Тал', 'Зүүн, баруун'], ['Ирэх хугацаа', '10–14 хоног'], ['Баталгаа', '12 сар']] },
+    { t: 'Тосны шүүр', cat: 'Мотор', img: 'p-oilfilter', price: 18000, stock: 'in', fits: ['Prius 20', 'Prius 30', 'Harrier', 'Hiace'], alt: ['maslyanii filter', 'фильтр', 'шүүлтүүр'], specs: [['Эрээс', 'M20 × 1.5'], ['Солих', '5 000–10 000 км'], ['Хамт авах', 'Моторын тос']] },
+    { t: 'Агаарын шүүр', cat: 'Мотор', img: 'p-airfilter', price: 25000, stock: 'in', fits: ['Prius 30', 'Harrier', 'Porter 2'], alt: ['vozdushnii filter', 'фильтр', 'шүүлтүүр'], specs: [['Солих', '15 000–20 000 км'], ['Угаах', 'Болохгүй'], ['Багцад', '1 ширхэг']] },
+    { t: 'Оч гаргагч лаа', cat: 'Мотор', img: 'p-spark', price: 32000, stock: 'in', fits: ['Prius 20', 'Prius 30', 'Harrier'], alt: ['svecha', 'свеча'], specs: [['Материал', 'Иридиум'], ['Багцад', '1 ширхэг'], ['Солих', '100 000 км']] },
+    { t: 'Аккумулятор 70 Ah', cat: 'Цахилгаан', img: 'p-battery', price: 290000, stock: 'in', fits: ['Harrier', 'Hiace', 'Porter 2'], alt: ['akkumulyator', 'зай', 'акб'], specs: [['Хүйтэн асаалт', '680 A'], ['Хүчдэл', '12 V'], ['Баталгаа', '18 сар']] },
+    { t: 'Гэрлийн чийдэн H4', cat: 'Цахилгаан', img: 'p-bulb', price: 15000, stock: 'out', fits: ['Hiace', 'Porter 2'], alt: ['lampochka', 'гэрэл', 'лампа'], specs: [['Чадал', '60 / 55 W'], ['Хүчдэл', '12 V'], ['Багцад', '1 ширхэг']] },
+    { t: 'Урд амортизатор', cat: 'Явах эд анги', img: 'p-shock', price: 260000, stock: 'order', fits: ['Prius 20', 'Prius 30', 'Land Cruiser 200'], alt: ['amortizator', 'стойка'], specs: [['Төрөл', 'Пүрштэй угсралт'], ['Ирэх хугацаа', '7–10 хоног'], ['Баталгаа', '12 сар']] },
+    { t: 'Урд ступиц, холхивчтой', cat: 'Явах эд анги', img: 'p-hub', price: 135000, stock: 'in', fits: ['Prius 20', 'Prius 30', 'Harrier'], alt: ['stupitsa', 'подшипник', 'ступица'], specs: [['Боолтны нүх', '5'], ['ABS мэдрэгч', 'Тохирно'], ['Баталгаа', '12 сар']] },
+    { t: 'Хайлшин обуд R17', cat: 'Явах эд анги', img: 'p-rim', price: 240000, stock: 'order', fits: ['Prius 30', 'Harrier'], alt: ['obud', 'литье'], specs: [['Хэмжээ', '17 инч'], ['Боолтны нүх', '5'], ['Ирэх хугацаа', '14–21 хоног']] },
+    { t: 'Дугуйн боолт', cat: 'Явах эд анги', img: 'p-nuts', price: 4000, stock: 'in', fits: ['*'], alt: ['boolt', 'гайк', 'гайка'], specs: [['Эрээс', 'M12 × 1.5'], ['Багцад', '1 ширхэг'], ['Чангалах', '100–110 Н·м']] },
+  ],
+  sections: [
+    { type: 'explode', title: 'Замдаа итгэлтэй гар', lead: 'Машиныхаа маркийг сонгоход таарах сэлбэг, үнэ, үлдэгдэл нь шууд гарч ирнэ.', title2: 'Боолтоос суппорт хүртэл', lead2: 'Хэсэг дээр нь дарж тэр сэлбэгээ шууд хайгаарай.', hint: 'Доош гүйлгэвэл дугуй задарна', alt: 'Дугуй, тоормозны угсралт задарч харагдана',
+      cta: [{ t: 'Сэлбэг хайх', href: '#baraa', tint: 1, icon: 'find' }, { t: 'Бидэнтэй холбогдох', href: '#hayag' }],
+      axis: [.2651, .1022],      // зургийн тэнхлэгийн чиглэл (render.cjs хэвлэдэг)
+      parts: [{ k: 'hub', z: -1.8, ly: -.2, t: 'Ступиц', find: 'ступиц' }, { k: 'disc', z: -1.05, ly: .36, t: 'Тоормозны диск', find: 'диск' }, { k: 'caliper', z: -.5, ly: -.4, lx: .16, t: 'Суппорт', find: 'суппорт' }, { k: 'tire', z: .3, ly: .56, t: '', find: '' }, { k: 'rim', z: 1.05, ly: -.44, t: 'Обуд', find: 'обуд' }, { k: 'nuts', z: 1.95, ly: .14, t: 'Боолт', find: 'боолт' }] },
+    { type: 'catalog', id: 'baraa', title: 'Машиндаа таарахыг нь ол', lead: 'Маркаа нэг удаа сонгоход таарахгүй сэлбэг харагдахгүй.', find: 'Сэлбэгийн нэр бичих', fitLabel: 'Таарах машин', catLabel: 'Ангилал', anyFit: 'Бүх машин', none: 'Ийм сэлбэг одоогоор алга', noneText: 'Нэр, машиныхаа маркийг бичээд асуугаарай. Захиалгаар авчирч болно.' },
+    { type: 'why', id: 'davuu', title: 'Бидний давуу тал', items: [
+      { t: 'Таарахгүй бол солино', d: 'Угсрахаас өмнө 7 хоногийн дотор авчирвал өөр сэлбэгээр сольж өгнө.', img: 'p-caliper', size: 'wide dark' },
+      { t: 'Мэргэжлийн зөвлөгөө', d: 'Арлын дугаараа хэлэхэд засварчин таарах кодыг нь олж өгнө.', size: 'slim' },
+      { t: 'Үйлдвэрийн баталгаа', d: 'Бараа бүр дээр хугацаа нь бичигдсэн.', size: 'slim' },
+      { t: 'Нөөцийн мэдээлэл', d: 'Бэлэн, захиалгаар, дууссан гэдгийг ирэхээсээ өмнө мэднэ.', img: 'p-battery', size: 'wide' }] },
+    { type: 'steps', id: 'zaavar', title: 'Захиалга өгөх заавар', items: [
+      { t: 'Машинаа сонгоно', d: 'Маркаа дарахад зөвхөн таарах сэлбэг үлдэнэ.' }, { t: 'Залгах эсвэл бичнэ', d: 'Сэлбэгийн нэр, машины марк Messenger-ийн бичвэрт өөрөө орно.' }, { t: 'Ирж авна, эсвэл хүргүүлнэ', d: 'Захиалгын барааг ирэхэд нь утсаар мэдэгдэнэ.' }] },
+    { type: 'contact', id: 'hayag', title: 'Бидэнтэй холбогдох', cta: [{ t: 'Залгах', act: 'call', icon: 'call', tint: 1 }, { t: 'Messenger', act: 'chat', icon: 'chat' }, { t: 'Байршил', act: 'map', icon: 'map' }], rows: [['Утас', '0000-0000'], ['Хаяг', 'Дархан хот, (жишээ хаяг)'], ['Даваа – Баасан', '09:00 – 19:00'], ['Бямба, Ням', '10:00 – 17:00']] },
+  ],
+  footer: 'Энэ бол жишээ сайт. Ийм сайт захиалах бол ghostshdee.github.io.',
+};
+</script>
+</head>
+<body>
+<noscript><p style="padding:24px">Энэ хуудсыг үзэхийн тулд хөтчийнхөө JavaScript-ийг асаана уу.</p></noscript>
+<script src="../zagvar.js"></script>
+</body>
+</html>
