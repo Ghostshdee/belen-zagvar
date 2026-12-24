@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Араа — шүдний эмнэлэг (жишээ сайт)</title>
+<!-- Мета таг CONFIG-оос үүсдэггүй: нэр, тайлбар солих бүрд ГАРААР засна -->
+<meta name="description" content="Өвдөж байгаа шүдээ зураг дээр заагаад ойролцоо үнэ, чөлөөт цагаа харж захиалдаг шүдний эмнэлгийн сайтын жишээ. Dokay хийв.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a4038">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Араа — шүдний эмнэлэг">
+<meta property="og:description" content="Аль шүд болохыг заагаад цагаа авна. (Жишээ сайт)">
+<meta property="og:image" content="https://ghostshdee.github.io/belen-zagvar/shud/img/og.jpg">
+<meta property="og:locale" content="mn_MN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230a4038'/%3E%3Cpath d='M9 9c2-3 5-1 7-1s5-2 7 1c2 4-1 7-1.500 10-.4 2-.6 6-2.500 6-2 0-1.500-6-3-6s-1 6-3 6c-1.900 0-2.100-4-2.500-6C10 16 7 13 9 9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../zagvar.css">
+<style>
+  :root { --bg: #e8f0ed; --ink: #07322c; --mute: #48655f; --line: rgba(7, 50, 44, .13); --accent: #0b7060; --hero-ink: #fdfaf2; --hero-mute: rgba(236, 247, 242, .86); --glass-shade: rgba(3, 38, 32, .3);
+    --hero-bg: radial-gradient(90% 70% at 62% 26%, #17705f, #0b473d 58%, #062f29); --hero-shade: linear-gradient(0deg, rgba(5, 40, 34, .96) 6%, rgba(5, 40, 34, .78) 34%, rgba(5, 40, 34, 0) 58%); --pos: 50% 0; --band: linear-gradient(115deg, #cfe3dc, #f4f8f5 48%, #c3dcd3) }
+  .photo .glass { --glass: rgba(4, 48, 41, .7); --glass-ink: #fdfaf2; --glass-edge: rgba(230, 250, 242, .75) }
+  .photo .btn.tint { background: #fdfaf2; color: #07322c; box-shadow: inset 0 1px 0 #fff, 0 12px 30px -12px rgba(0, 0, 0, .55) }
+  @media (min-width: 900px) { :root { --pos: 50% 40%; --hero-shade: linear-gradient(90deg, rgba(5, 40, 34, .9), rgba(5, 40, 34, .5) 34%, rgba(5, 40, 34, 0) 62%) } }
+  @media (max-width: 899px) { .soon .chip:nth-child(n+3) { display: none } }
+  /* амны зураг */
+  .mouth { display: grid; gap: clamp(26px, 5vw, 72px); align-items: center } .mouth > * { min-width: 0 }
+  .map { position: relative; isolation: isolate; width: min(100%, 312px); margin-inline: auto; aspect-ratio: 1100 / 1740; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 40px; outline-offset: 8px }
+  .map img { position: absolute; left: 0; width: 100%; height: auto; max-width: none; pointer-events: none } .map .up { top: -2.88% } .map .lo { top: 46.15% }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; overflow: visible } .map path { fill: #ff5747; opacity: 0; transform-box: fill-box; transform-origin: center } .map .hov { fill: #35b89c; transition: opacity .15s }
+  .map .side { position: absolute; top: 49.6%; translate: 0 -50%; font-size: .86rem; color: var(--mute); font-style: normal } .map .side.l { left: 5% } .map .side.r { right: 5% }
+  .map output { position: absolute; left: 50%; top: 49.6%; translate: -50% -50%; width: 43%; display: grid; justify-items: center; text-align: center; line-height: 1.22; font-size: .97rem; color: var(--mute) } .map output b { font-size: clamp(4.1rem, 19vw, 5.6rem); line-height: 1; font-weight: 700; letter-spacing: -.05em; color: var(--ink); font-variant-numeric: tabular-nums } .map output span { color: var(--ink); font-weight: 600 }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px } .chips .pick { background: var(--card) } .chips .pick[aria-pressed=true] { background: var(--accent) }
+  .adv { margin-top: 20px; background: var(--card); border-radius: var(--r-l); padding: 20px 24px 24px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: center } .adv img { grid-row: span 2; width: 112px; height: 112px; margin: -6px -10px 0 0; grid-column: 2; grid-row: 1 / span 2 } .adv h3 { align-self: end } .adv .pr { align-self: start; font-weight: 600; font-variant-numeric: tabular-nums } .adv p.d { grid-column: 1 / -1; color: var(--mute); margin-top: 8px; text-wrap: pretty } .adv .cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px } .adv .btn.glass { background: var(--bg); box-shadow: none } .adv .btn.glass::before { display: none }
+  @media (min-width: 900px) { .mouth { grid-template-columns: minmax(0, 420px) minmax(0, 1fr) } .map { width: 100% } .adv { padding: 28px 32px 32px; max-width: 540px } .adv img { width: 150px; height: 150px } }
+</style>
+<script>
+// ═══ Энэ хэсгийг л солино ═══ (хөдөлгүүр: ../zagvar.js, амны зураг: am.js, заавар: ../README.md)
+window.CONFIG = {
+  demo: 'Жишээ сайт. Нэр, үнэ, эмч нарыг жишээгээр оруулав.',
+  name: 'Араа',
+  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#0a4038"/><path d="M9 9c2-3 5-1 7-1s5-2 7 1c2 4-1 7-1.5 10-.4 2-.6 6-2.500 6-2 0-1.500-6-3-6s-1 6-3 6c-1.900 0-2.100-4-2.500-6C10 16 7 13 9 9z" fill="#fff"/></svg>',
+  phone: '0000-0000', messenger: 'https://m.me/', map: 'https://maps.google.com/',
+  nav: [['Аль шүд вэ?', '#am'], ['Үйлчилгээ, үнэ', '#uilchilgee'], ['Хаяг', '#hayag']],
+  navCta: { t: 'Цаг авах', href: '#am', tint: 1 },
+  dock: [['Нүүр', '#top', 'home'], ['Цаг авах', '#am', 'cal'], ['Хаяг', '#hayag', 'map']],
+  open: [9, 18], closed: [0],       // ажиллах цаг; амрах өдөр: 0 Ням, 1 Даваа …
+  people: ['Болор', 'Тулга', 'Ану'],
+  services: [
+    { t: 'Үзлэг, рентген', img: 'toli', min: 30, price: 30000 },
+    { t: 'Цоорол ломбодох', img: 'lombo', min: 60, price: 120000, from: 1 },
+    { t: 'Сувгийн эмчилгээ', img: 'suvag', min: 90, price: 200000, from: 1 },
+    { t: 'Чулуу цэвэрлэх', img: 'soiz', min: 45, price: 90000 },
+    { t: 'Суулгац шүд', img: 'sulgats', min: 60, price: 2500000, from: 1 },
+    { t: 'Гажиг засал', img: 'gajig', min: 45, price: 3000000, from: 1 },
+  ],
+  // амны зураг: зовуурь бүр аль үйлчилгээ рүү заах вэ (svc: дээрх жагсаалтын дугаар, 0-ээс). tooth: шүд заах шаардлагатай юу
+  mouth: {
+    names: ['үүдэн шүд', 'үүдэн шүд', 'соёо', 'бага араа', 'бага араа', 'их араа', 'их араа', 'агт араа'],
+    left: 'Зүүн', right: 'Баруун', upper: 'дээд', lower: 'доод', empty: 'Өвдөж байгаа шүдээ дарна уу', label: 'Аль шүд', ask: 'Юу болсон бэ?', need: 'Аль шүд болохыг зураг дээр дарна уу.', pick: 'Цаг сонгох', call: 'Яаралтай бол залгах',
+    issues: [
+      { t: 'Өвдөж байна', svc: 0, tooth: 1, urgent: 1, d: 'Эмч үзэж, зураг авсны дараа шалтгааныг нь хэлнэ.' },
+      { t: 'Цоорсон', svc: 1, tooth: 1, d: 'Цоорлын гүнээс хамаарч үнэ өөрчлөгдөнө. Эхлэхээс өмнө хэлнэ.' },
+      { t: 'Хугарсан', svc: 0, tooth: 1, urgent: 1, d: 'Салсан хэсгийг олсон бол сүүнд хийгээд авчраарай.' },
+      { t: 'Шүд байхгүй', svc: 4, tooth: 1, d: 'Суулгац тохирох эсэхийг ясны зураг үзээд хэлнэ.' },
+      { t: 'Буйлнаас цус гарна', svc: 3, d: 'Ихэвчлэн чулуунаас болдог. Цэвэрлээд буйлыг нь шалгана.' },
+      { t: 'Шүд мурий', svc: 5, d: 'Эхний удаад хэв аваад, хугацаа, төлбөрийн хуваарийг гаргана.' },
+    ],
+  },
+  ui: { ask: 'Үнэ лавлах', who: 'Эмч', book: 'Захиалах', next: 'Үргэлжлүүлэх', pickSvc: 'Үйлчилгээгээ сонгоно уу', pickTime: 'Цагаа сонгоно уу', confirm: 'Цагаа баталгаажуулах', done: 'Боллоо', doneText: 'Цаг тань бүртгэгдлээ. Өмнөх өдөр нь сануулга очно.', doneDemo: 'Жишээ сайт тул захиалга хаашаа ч илгээгдээгүй. Жинхэнэ дээр аль шүд, юу болсон нь эмчид хамт очно.', copied: '',
+    demo: { call: 'Жишээ сайт. Жинхэнэ дээр эмнэлгийн утас руу залгана.', chat: 'Жишээ сайт. Жинхэнэ дээр эмнэлгийн Messenger нээгдэнэ.', map: 'Жишээ сайт. Жинхэнэ дээр эмнэлгийн байршил нээгдэнэ.' } },
+  sections: [
+    { type: 'photo', title: 'Өвдөхөөс өмнө ирээрэй', lead: 'Аль шүд, юу болсныг заахад ойролцоо үнэ, чөлөөт цаг нь гарч ирнэ.', alt: 'Доод эгнээний шүд, буйлны загвар', soon: 'Хамгийн ойрын чөлөөт цаг', cta: [{ t: 'Шүдээ заах', href: '#am', tint: 1 }, { t: 'Залгах', act: 'call', icon: 'call' }] },
+    { type: 'mouth', id: 'am', title: 'Аль шүд вэ?', lead: 'Толинд харж байгаа мэт сонгоно уу. Дугаар нь эмч нарын хэрэглэдэг дугаар.' },
+    { type: 'services', id: 'uilchilgee', title: 'Үйлчилгээ, үнэ', lead: 'Юу хийлгэхээ мэдэж байвал эндээс шууд сонгоно уу.' },
+    { type: 'booking', id: 'tsag', title: 'Хэзээ ирэх вэ?', who: 'Эмч', day: 'Өдөр', time: 'Чөлөөт цаг' },
+    { type: 'steps', id: 'yavts', title: 'Эхний удаа ирэхэд', items: [
+      { t: 'Үзлэг', d: 'Эмч толь, рентген зургаар шалгаж, юу болсныг танд дэлгэцээр үзүүлнэ.' },
+      { t: 'Төлөвлөгөө, үнэ', d: 'Юуг одоо, юуг дараа хийж болох, тус бүрийн үнийг бичгээр өгнө.' },
+      { t: 'Эмчилгээ', d: 'Та зөвшөөрсний дараа л эхэлнэ. Дараагийн цагийн сануулга өмнөх өдөр нь очно.' }] },
+    { type: 'contact', id: 'hayag', title: 'Бидэн дээр ирээрэй', cta: [{ t: 'Байршил', act: 'map', icon: 'map', tint: 1 }, { t: 'Залгах', act: 'call', icon: 'call' }, { t: 'Messenger', act: 'chat', icon: 'chat' }], rows: [['Утас', '0000-0000'], ['Хаяг', 'Дархан хот, (жишээ хаяг)'], ['Даваа – Бямба', '09:00 – 18:00'], ['Ням', 'Амарна']] },
+  ],
+  footer: 'Энэ бол жишээ сайт. Ийм сайт захиалах бол ghostshdee.github.io.',
+};
+</script>
+</head>
+<body>
+<noscript><p style="padding:24px">Энэ хуудсыг үзэхийн тулд хөтчийнхөө JavaScript-ийг асаана уу.</p></noscript>
+<script src="am.js"></script>
+<script src="../zagvar.js"></script>
+</body>
+</html>
