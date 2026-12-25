@@ -9,7 +9,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
   const IC = {
     call: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', map: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>',
-    find: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    find: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
   };
   const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 
@@ -41,6 +41,8 @@
     booking: s => `<section id="${s.id}"><div class="wrap">${head(s)}<div class="book"><fieldset><legend>${esc(s.who)}</legend><div class="scroller"><div class="days" id="who"></div></div></fieldset><fieldset><legend>${esc(s.day)}</legend><div class="scroller"><div class="days" id="days"></div></div></fieldset><fieldset><legend>${esc(s.time)}</legend><div class="times" id="times"></div></fieldset></div></div></section>`,
     why: s => `<section id="${s.id}"><div class="wrap">${head(s)}<ul class="bento">${s.items.map(b => `<li class="${b.size || ''}">${b.img ? `<img src="img/${b.img}.webp" alt="" loading="lazy">` : ''}<h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></li>`).join('')}</ul></div></section>`,
     steps: s => `<section id="${s.id}"><div class="wrap">${head(s)}<ol class="steps">${s.items.map(b => `<li><div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div></li>`).join('')}</ol></div></section>`,
+    // бичлэг: дарж байж татагдана (сул сүлжээнд хуудас хүндрэхгүй)
+    film: s => `<section id="${s.id}"><div class="wrap"><div class="film">${head(s)}<button type="button" class="play" data-src="img/${s.src}.mp4" data-err="${esc(s.err)}" aria-label="${esc(s.play)}: ${esc(s.title)}"><img src="img/${s.src}.webp" alt="" width="360" height="640" loading="lazy"><span class="btn glass">${ic('play')}${esc(s.play)}</span></button></div></div></section>`,
     contact: s => `<section id="${s.id}"><div class="wrap"><div class="end"><div class="meet"><div><h2>${esc(s.title)}</h2><div class="cta">${s.cta.map(b => btn(b)).join('')}</div></div><dl>${s.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div></div></section>`,
   };
   Object.assign(SEC, C.custom);                                                // сайт өөрийн хэсэг нэмж болно (жишээ: shud/am.js)
@@ -50,6 +52,12 @@
     <nav class="dock glass" aria-label="Цэс"><div class="seg" id="dock">${C.dock.map(([t, h, i]) => `<a href="${h}">${ic(i)}${esc(t)}</a>`).join('')}</div></nav>
     ${C.services ? `<div class="sum glass" id="sum" inert><div><b></b><small></small></div><button class="btn tint" type="button">${esc(C.ui.book)}</button></div>` : ''}
     <dialog id="dlg" aria-labelledby="dlgT"><div class="scrim"></div><div class="sheet"><div class="grab"></div><button class="x" type="button" aria-label="Хаах">${ic('x')}</button><div class="body"></div></div></dialog><div class="toast glass" id="toast" role="status"></div>`);
+
+  // ── бичлэг ──
+  $$('.film .play').forEach(b => b.addEventListener('click', () => {
+    const v = document.createElement('video'); Object.assign(v, { controls: true, playsInline: true, poster: $('img', b).src }); v.setAttribute('aria-label', $('h2', b.closest('.film')).textContent);
+    v.addEventListener('error', () => { v.replaceWith(b); b.focus({ preventScroll: true }); toast(b.dataset.err); }); v.src = b.dataset.src; b.replaceWith(v); v.focus({ preventScroll: true }); v.play().catch(() => {});
+  }));
 
   // ── мэдэгдэл, товчны үйлдэл ──
   let toastT; const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3600); };

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тэнхлэг — авто сэлбэгийн дэлгүүр (жишээ сайт)</title>
+<title>Холхивч — авто сэлбэгийн дэлгүүр (жишээ сайт)</title>
 <!-- Мета таг CONFIG-оос үүсдэггүй: нэр, тайлбар солих бүрд ГАРААР засна -->
 <meta name="description" content="Машиныхаа маркийг сонгоход таарах сэлбэг нь гарч ирдэг дэлгүүрийн сайтын жишээ. Dokay хийв.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111317">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Тэнхлэг — авто сэлбэгийн дэлгүүр">
+<meta property="og:title" content="Холхивч — авто сэлбэгийн дэлгүүр">
 <meta property="og:description" content="Машинаа сонго, таарах сэлбэг нь гарна. (Жишээ сайт)">
 <meta property="og:image" content="https://ghostshdee.github.io/belen-zagvar/selbeg/img/og.jpg">
 <meta property="og:locale" content="mn_MN">
@@ -23,7 +23,7 @@
 // ═══ АГУУЛГА ═══ Нэр, үнэ, үг солиход зөвхөн энэ хэсгийг засна.
 window.CONFIG = {
   demo: 'Жишээ сайт. Нэр, үнэ, үлдэгдэл нь зохиомол.',      // жинхэнэ дэлгүүрт ''  болгоно
-  name: 'Тэнхлэг',
+  name: 'Холхивч',
   logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="currentColor"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M22.5 8a10.3 10.3 0 0 1 2.6 12.4" stroke="#e0232b" stroke-width="4" fill="none"/></svg>',
   phone: '0000-0000', messenger: 'https://m.me/', map: 'https://maps.google.com/',
   nav: [['Сэлбэг', '#baraa'], ['Давуу тал', '#davuu'], ['Захиалга өгөх заавар', '#zaavar']],
@@ -59,6 +59,7 @@ window.CONFIG = {
       { t: 'Мэргэжлийн зөвлөгөө', d: 'Арлын дугаараа хэлэхэд засварчин таарах кодыг нь олж өгнө.', size: 'slim' },
       { t: 'Үйлдвэрийн баталгаа', d: 'Бараа бүр дээр хугацаа нь бичигдсэн.', size: 'slim' },
       { t: 'Нөөцийн мэдээлэл', d: 'Бэлэн, захиалгаар, дууссан гэдгийг ирэхээсээ өмнө мэднэ.', img: 'p-battery', size: 'wide' }] },
+    { type: 'film', id: 'tos', src: 'film', title: 'Тос яагаад хар болдог вэ?', lead: 'Тосоо хугацаанд нь солих ёстойг хүүхдэд ч ойлгогдохоор харуулна.', play: 'Үзэх, 32 сек', err: 'Бичлэг нээгдсэнгүй. Сүлжээгээ шалгаад дахин дарна уу.' },
     { type: 'steps', id: 'zaavar', title: 'Захиалга өгөх заавар', items: [
       { t: 'Машинаа сонгоно', d: 'Маркаа дарахад зөвхөн таарах сэлбэг үлдэнэ.' }, { t: 'Залгах эсвэл бичнэ', d: 'Сэлбэгийн нэр, машины марк Messenger-ийн бичвэрт өөрөө орно.' }, { t: 'Ирж авна, эсвэл хүргүүлнэ', d: 'Захиалгын барааг ирэхэд нь утсаар мэдэгдэнэ.' }] },
     { type: 'contact', id: 'hayag', title: 'Бидэнтэй холбогдох', cta: [{ t: 'Залгах', act: 'call', icon: 'call', tint: 1 }, { t: 'Messenger', act: 'chat', icon: 'chat' }, { t: 'Байршил', act: 'map', icon: 'map' }], rows: [['Утас', '0000-0000'], ['Хаяг', 'Дархан хот, (жишээ хаяг)'], ['Даваа – Баасан', '09:00 – 19:00'], ['Бямба, Ням', '10:00 – 17:00']] },
