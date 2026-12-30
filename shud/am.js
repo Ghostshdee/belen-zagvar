@@ -13,7 +13,7 @@
     <div><h3>${M.ask}</h3><div class="chips" id="issue">${M.issues.map((v, i) => `<button type="button" class="pick" data-i="${i}" aria-pressed="false">${v.t}</button>`).join('')}</div><div id="adv" aria-live="polite"></div></div></div></div></section>` };
 
   C.ready = ({ $, $$, Spring, esc, money, clamp, still, act, choose }) => {
-    const map = $('#map'), hov = $('.hov', map), sel = $('.sel', map), out = $('output', map), adv = $('#adv'); let cur = -1, iss = -1, pre = -1;
+    const map = $('#map'), hov = $('.hov', map), sel = $('.sel', map), out = $('output', map), adv = $('#adv'); let cur = -1, iss = -1, pre = -1, any = false;
     const pop = new Spring(0, v => { sel.style.opacity = clamp(v) * .82; sel.style.transform = `scale(${.72 + .28 * v})`; }, { damping: .55, response: .34 });
     const near = e => { const r = map.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; let b = -1, d = 150; teeth.forEach((t, i) => { const q = Math.hypot(t.x - x, t.y - y); if (q < d) { d = q; b = i; } }); return b; };
     const say = i => { const t = teeth[i]; out.innerHTML = t ? `${esc(t.text)}<b>${t.no}</b><span>${esc(t.name)}</span>` : esc(M.empty); };
@@ -21,12 +21,12 @@
     const full = () => { const t = teeth[cur]; return t ? `${t.no}, ${t.text.toLowerCase()} ${t.name}` : ''; };
     function show() {
       const v = M.issues[iss]; $$('#issue button').forEach((b, i) => b.setAttribute('aria-pressed', i === iss)); if (!v) { adv.innerHTML = ''; return; }
-      const s = C.services[v.svc], wait = v.tooth && cur < 0;
-      adv.innerHTML = `<div class="adv"><img src="img/${s.img}.webp" alt="" width="480" height="480"><h3>${esc(s.t)}</h3><span class="pr">${s.min} мин, ${money(s.price)}${s.from ? '-өөс' : ''}</span><p class="d">${esc(wait ? M.need : v.d)}</p><div class="cta"><button class="btn tint" type="button" data-go>${esc(M.pick)}</button>${v.urgent ? `<button class="btn glass" type="button" data-act="call">${esc(M.call)}</button>` : ''}</div></div>`;
-      note(true);
+      const s = C.services[v.svc], wait = v.tooth && cur < 0 && !any;
+      adv.innerHTML = `<div class="adv"><img src="img/${s.img}.webp" alt="" width="480" height="480"><h3>${esc(s.t)}</h3><span class="pr">${s.min} мин, ${money(s.price)}${s.from ? '-өөс' : ''}</span><p class="d">${esc(wait ? M.need : v.d)}</p><div class="cta">${wait ? `<button class="btn tint" type="button" data-point>${esc(M.point)}</button><button class="btn glass" type="button" data-any>${esc(M.any)}</button>` : `<button class="btn tint" type="button" data-go>${esc(M.pick)}</button>`}${v.urgent ? `<button class="btn glass" type="button" data-act="call">${esc(M.call)}</button>` : ''}</div></div>`;
+      if (wait) choose(-1, null, true); else note(true);                         // шүдээ заах (эсвэл «мэдэхгүй» гэх) хүртэл захиалгад орохгүй
     }
-    const note = stay => { const v = M.issues[iss]; if (v) choose(v.svc, { label: M.label, value: [v.tooth ? full() : '', v.t].filter(Boolean).join('. ') }, stay); };
-    function pick(i) { if (i < 0) return; cur = i; pre = -1; hov.style.opacity = 0; sel.setAttribute('d', teeth[i].d); pop.v = 0; pop.set(1); say(i); map.setAttribute('aria-valuenow', i + 1); map.setAttribute('aria-valuetext', full()); show(); }
+    const note = stay => { const v = M.issues[iss]; if (v) choose(v.svc, { label: M.label, value: [v.tooth ? full() || M.unknown : '', v.t].filter(Boolean).join('. ') }, stay); };
+    function pick(i) { if (i < 0) return; cur = i; pre = -1; any = false; hov.style.opacity = 0; sel.setAttribute('d', teeth[i].d); pop.v = 0; pop.set(1); say(i); map.setAttribute('aria-valuenow', i + 1); map.setAttribute('aria-valuetext', full()); show(); }
 
     // хуруу: дарж тавихад сонгоно, хажуу тийш гулсуулахад дагана; дээш доош гүйлгэвэл хуудас гүйнэ (pointercancel)
     let down = false;
@@ -36,7 +36,13 @@
     for (const k of ['pointercancel', 'pointerleave']) map.addEventListener(k, () => { down = false; peek(-1); });
     map.addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); pick(cur < 0 ? 0 : (cur + k + 32) % 32); });
     $('#issue').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; iss = iss === +b.dataset.i ? -1 : +b.dataset.i; show(); if (iss < 0) choose(-1, null, true); });
-    adv.addEventListener('click', e => { if (e.target.closest('[data-go]')) note(false); });
-    addEventListener('booked', () => { cur = iss = -1; pop.set(0); say(-1); show(); map.setAttribute('aria-valuetext', M.empty); });
+    adv.addEventListener('click', e => {
+      if (e.target.closest('[data-go]')) note(false);
+      if (e.target.closest('[data-any]')) { any = true; show(); $('[data-go]', adv).focus({ preventScroll: true }); }
+      if (e.target.closest('[data-point]')) { map.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); map.focus({ preventScroll: true }); }
+    });
+    // захиалга дуусахад, эсвэл үйлчилгээгээ жагсаалтаас өөрөө сонгоход өмнөх шүд, зовуурь үлдэхгүй
+    const reset = () => { cur = iss = -1; any = false; pop.set(0); say(-1); show(); map.setAttribute('aria-valuetext', M.empty); };
+    addEventListener('booked', reset); addEventListener('svc', reset);
   };
 })();
