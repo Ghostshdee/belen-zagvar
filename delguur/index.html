@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Алсын бараа: дуран, биноклийн дэлгүүр (жишээ сайт)</title>
+<!-- Мета таг config.js-ээс үүсдэггүй (Facebook JavaScript уншдаггүй). Жинхэнэ дэлгүүрт ГАРААР засна: title, description, og:title, og:description, og:image, og:url.
+     robots noindex мөрийг авна (үлдвэл Google-д гарахгүй) -->
+<meta name="description" content="Үнэ, үлдэгдэл, зургаа эзэн нь утаснаасаа өөрөө солидог онлайн дэлгүүрийн жишээ. Dokay хийв.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06121d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Алсын бараа: шөнө ч алсыг хар">
+<meta property="og:description" content="Шөнийн талыг дулааны дурангаар хараарай. Үнэ, үлдэгдлээ утаснаасаа удирддаг онлайн дэлгүүр. (Жишээ сайт)">
+<meta property="og:image" content="https://ghostshdee.github.io/belen-zagvar/delguur/img/og.jpg">
+<meta property="og:url" content="https://ghostshdee.github.io/belen-zagvar/delguur/">
+<meta property="og:locale" content="mn_MN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.4' fill='%230a1622' stroke='%2394a9bb' stroke-width='2.4'/%3E%3Cpath d='M5.4 21 12 13.2l4 4.6 3.4-3.2 7.2 6.6A11.8 11.8 0 0 1 5.4 21z' fill='%23ff7a1a'/%3E%3Ccircle cx='20.6' cy='9.4' r='1.7' fill='%23fff'/%3E%3C/svg%3E">
+<script>/* Өнгө эхний зурагдалтаас өмнө (анивчихгүй): ?theme=odor — урьдчилан харах, эс бөгөөс админаас сүүлд хадгалсан */
+try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('dg-theme');if(t==='odor'||t==='heer')document.documentElement.dataset.theme=t}catch(e){}
+/* Эзэн админаас зассан бичвэр ирэх хүртэл гарчгийг далд барина (хуучин үг анивчихгүй), 1.5 секундээс удахгүй */
+document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},1500)</script>
+<style>
+/* Өнгө: шөнийн хөх + дулааны улбар шар (анхны). Цайвар хоёр сонголт доор: odor, heer. Бичвэр бүр дэвсгэртэйгээ 4.5:1-ээс дээш. */
+:root { color-scheme: dark; --bg: #06121d; --bg2: #0a1b29; --card: #0d2132; --line: rgba(150, 190, 225, .17); --field: #5b7e9f; --ink: #edf4fa; --mute: #a7bbcc; --hot: #ff7a1a; --on-hot: #1b0c02; --hot-ink: #ff9a52;
+  --ok: #6ee7a8; --no: #ff9d93; --wait: #ffcf66; --tile1: #f6f9fb; --tile2: #ccd8e2; --glass: rgba(9, 24, 37, .6); --glass-solid: #0c1f30; --edge: rgba(255, 255, 255, .3); --shade: rgba(0, 0, 0, .5); --blend: linear-gradient(transparent, #06121d);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, system-ui, sans-serif; --pad: clamp(18px, 5vw, 56px); --w: 1180px; --r-l: 30px; --r-m: 22px;
+  --spring: cubic-bezier(.2, .9, .25, 1); --spring-b: cubic-bezier(.3, 1.45, .5, 1) }
+@supports (transition-timing-function: linear(0, 1)) { :root { --spring: linear(0, .023 2.2%, .085 4.6%, .283 9.7%, .478 14.7%, .641 20%, .767 25.7%, .858 32%, .921 39.4%, .962 48.6%, .986 61%, .998 80%, 1); --spring-b: linear(0, .025 1.9%, .105 4.2%, .43 10%, .73 15.6%, .922 20.8%, 1.009 25%, 1.05 29.6%, 1.055 34%, 1.034 41.4%, 1.008 50.6%, .998 59%, .998 74%, 1) } }
+:root[data-theme=odor] { color-scheme: light; --bg: #f3f5f7; --bg2: #e6ebf0; --card: #fff; --line: rgba(16, 36, 54, .14); --field: #74828e; --ink: #10202e; --mute: #50606d; --hot: #c24800; --on-hot: #fff; --hot-ink: #ab3f00;
+  --ok: #0d7350; --no: #b92b2b; --wait: #855000; --tile1: #fff; --tile2: #dde5ec; --glass: rgba(255, 255, 255, .84); --glass-solid: #fbfcfd; --edge: rgba(255, 255, 255, .95); --shade: rgba(20, 36, 52, .2); --blend: none }
+:root[data-theme=heer] { color-scheme: light; --bg: #eef3ed; --bg2: #dfe8de; --card: #fbfdfa; --line: rgba(24, 48, 32, .16); --field: #6b8071; --ink: #14241a; --mute: #4c5f53; --hot: #2a6840; --on-hot: #fff; --hot-ink: #235a36;
+  --ok: #1d6b3a; --no: #b32d2d; --wait: #7d5200; --tile1: #fff; --tile2: #d8e3d8; --glass: rgba(250, 253, 249, .85); --glass-solid: #fafdf9; --edge: rgba(255, 255, 255, .95); --shade: rgba(20, 44, 28, .2); --blend: none }
+*, *::before, *::after { box-sizing: border-box } [hidden], .gone { display: none !important }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: 92px }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0 } ul, ol { list-style: none } img { display: block; max-width: 100% } a { color: inherit }
+button, input { font: inherit; color: inherit } button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 3px }
+h1 { font-size: clamp(2.9rem, 7.4vw, 6.2rem); line-height: .98; letter-spacing: -.04em; font-weight: 750; text-wrap: balance }
+h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 720; text-wrap: balance } h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.015em; font-weight: 680 }
+.wrap { max-width: calc(var(--w) + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad) } .lead { color: var(--mute); font-size: clamp(1.06rem, 1.8vw, 1.25rem); line-height: 1.45; max-width: 33em; text-wrap: pretty; white-space: pre-line }
+section { padding-block: clamp(56px, 8.5vw, 104px) } .ic { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.nojs { padding: 24px }
+
+/* ── шил: зөвхөн агуулга дээр хөвж байгаа зүйлд ── */
+.glass { position: relative; isolation: isolate; background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 10px 34px -8px var(--shade), 0 1px 2px rgba(0, 0, 0, .06) }
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.1px; pointer-events: none; background: linear-gradient(145deg, var(--edge), rgba(255, 255, 255, .1) 36%, rgba(255, 255, 255, .04) 62%, var(--edge)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none } }
+
+/* ── товч: дармагц агшина ── */
+.btn { --s: 1; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 620; text-decoration: none; text-align: center; transform: scale(var(--s)); transition: transform .5s var(--spring-b), background-color .2s, box-shadow .3s; user-select: none; -webkit-user-select: none }
+.btn:active { --s: .955; transition: transform .1s ease-out } @media (hover: hover) { .btn:hover:not(:active) { --s: 1.025 } }
+.btn.tint { background: var(--hot); color: var(--on-hot); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 12px 28px -12px var(--hot) } .btn.line { box-shadow: inset 0 0 0 1.5px var(--field) } .btn[aria-disabled=true] { opacity: .45; pointer-events: none }
+.cta { display: flex; flex-wrap: wrap; gap: 12px }
+
+/* ── жишээ сайтын зурвас ── */
+.demo { position: relative; z-index: 30; background: #02070c; color: #fff; text-align: center; font-size: .86rem; line-height: 1.35; padding: 9px 14px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 14px }
+.demo .do { display: flex; flex-wrap: wrap; justify-content: center; margin-top: -3px } .demo a, .demo button { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .45); white-space: nowrap } .only-wide { display: none !important }
+@media (min-width: 900px) { .demo { padding-block: 0 } .demo .do { margin: 0 } .only-wide { display: inline-flex !important } }
+
+/* ── дээд цэс ── */
+.nav { position: sticky; top: 12px; z-index: 40; height: 0; pointer-events: none } .bar { pointer-events: auto; height: 58px; max-width: min(var(--w), calc(100% - 24px)); margin-inline: auto; border-radius: 999px; padding: 0 7px 0 14px; display: flex; align-items: center; gap: 6px }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; margin-right: auto; font-weight: 720; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.12; text-decoration: none } .brand svg { width: 32px; height: 32px; flex: none } .brand img { height: 40px; width: auto; border-radius: 9px }
+.brand span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden } .brand.long { font-size: .97rem }
+.bar nav { display: none } .bar nav a { padding: 0 14px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-weight: 560; font-size: .98rem; text-decoration: none; white-space: nowrap; transition: background-color .2s } .bar nav a:hover, .round:hover { background: rgba(127, 140, 155, .18) }
+.round { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 1.14rem; transition: background-color .2s } .bar .btn { display: none; min-height: 44px; padding: 0 20px; font-size: .98rem; white-space: nowrap } @media (min-width: 900px) { .bar nav { display: flex } .bar .btn { display: inline-flex } }
+
+/* ── утасны доод цэс ── */
+.dock { position: fixed; z-index: 35; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50% 0; border-radius: 999px; padding: 5px; display: flex; gap: 2px } .dock a, .dock button { display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 17px; border-radius: 999px; font-weight: 620; font-size: .97rem; text-decoration: none; white-space: nowrap; transition: transform .45s var(--spring-b) } .dock :active { transform: scale(.94); transition: transform .1s } .dock .tint { background: var(--hot); color: var(--on-hot) }
+@media (max-width: 359px) { .dock a, .dock button { padding: 0 13px; font-size: .92rem } } @media (min-width: 900px) { .dock { display: none } body { padding-bottom: 0 } }
+
+/* ── нүүр: шөнийн тал ба хөдөлдөг дулааны дуран ── (өнгө үргэлж шөнийнх) */
+.hero { padding: 0; position: relative; background: #050d17; color: #fff; overflow: clip; --hx: 88%; --hy: 60% } .stage { position: relative; height: clamp(300px, 50svh, 500px); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair }
+.night { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--hx) var(--hy); pointer-events: none } .veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 66%, #050d17 99%) }
+.lens { --d: clamp(150px, 23.5svh, 200px); position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); pointer-events: none; opacity: 0; will-change: transform; transition: opacity .7s } .lens.on { opacity: 1 }
+/* хар их бие, улбар шар цагираг — барааны зурагтай нэг төрх */
+.lens::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; background: radial-gradient(closest-side, transparent calc(100% - 11.5px), #05080c calc(100% - 11px) calc(100% - 4px), #ff7a1a calc(100% - 3.4px) calc(100% - 1.4px), #05080c calc(100% - .8px)); box-shadow: 0 26px 60px -8px rgba(0, 0, 0, .85), inset 0 2px 1px rgba(255, 255, 255, .22) }
+.win { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #160b34; transform: translateZ(0) } .win img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform } .win::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 26px 6px rgba(0, 0, 0, .55), inset 0 14px 22px -12px rgba(255, 255, 255, .28) }
+.win svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, .72); stroke-width: .9 } .lock { position: absolute; left: 0; top: 0; width: 40px; height: 40px; opacity: 0; transition: opacity .25s; --c: linear-gradient(#fff 0 0) no-repeat; background: var(--c) 0 0 / 9px 2px, var(--c) 0 0 / 2px 9px, var(--c) 100% 0 / 9px 2px, var(--c) 100% 0 / 2px 9px, var(--c) 0 100% / 9px 2px, var(--c) 0 100% / 2px 9px, var(--c) 100% 100% / 9px 2px, var(--c) 100% 100% / 2px 9px } .lens.hit .lock { opacity: .95 }
+.hud { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; background: rgba(5, 8, 14, .72); color: #fff; border-radius: 999px; padding: 3px 12px; font-size: .95rem; font-weight: 640; white-space: nowrap; opacity: 0; transition: opacity .25s; font-variant-numeric: tabular-nums } .lens.hit .hud { opacity: 1 }
+.spots button { position: absolute; left: 0; top: 0; border-radius: 50%; touch-action: pan-y; cursor: crosshair }
+.htxt { position: relative; z-index: 3; padding-block: 0 44px; margin-top: 2px; display: grid; gap: 16px; justify-items: start } .htxt .lead { color: #bccbd9; max-width: 27em } .htxt .cta { margin-top: 6px } .htxt .glass { --glass: rgba(120, 160, 200, .16); --edge: rgba(255, 255, 255, .42) } .eyebrow { font-weight: 640; color: #ffb27a } .wait .htxt > * { opacity: 0 } .htxt > * { transition: opacity .3s }
+.hint { color: #a9bccd; font-size: .92rem } @media (max-width: 899px) { .htxt .glass { display: none } .hint { order: -1 } }
+.hero.own .stage { cursor: default }
+@media (min-width: 900px) { .hero { --hx: 50%; --hy: 42%; height: min(100svh, 880px); min-height: 620px } .stage { position: absolute; inset: 0; height: auto } .veil { background: linear-gradient(90deg, rgba(4, 9, 16, .8), rgba(4, 9, 16, .42) 34%, transparent 56%), linear-gradient(rgba(4, 9, 16, .5), transparent 24%) } .veil::after { content: ""; position: absolute; inset: 72% 0 0; background: var(--blend) }
+  .htxt { height: 100%; align-content: center; padding-block: 90px 60px; margin-top: 0; gap: 20px; pointer-events: none } .htxt > * { max-width: 47% } .htxt a { pointer-events: auto } .lens { --d: clamp(250px, 24vw, 350px) } .hud { font-size: 1.06rem } .hint { position: absolute; left: var(--pad); bottom: 30px } }
+
+/* ── баталгааны мөр ── */
+.wty { padding: 0; background: var(--bg2) } .wty ul { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)) } .wty li + li { border-left: 1px solid var(--line) } .wty button { width: 100%; height: 100%; text-align: left; padding: 24px clamp(10px, 2.4vw, 30px); display: grid; align-content: start; gap: 2px; transition: background-color .2s } .wty li:first-child button { padding-left: 0 } .wty button:hover { background: rgba(127, 150, 170, .1) }
+.wty i { font-style: normal; color: var(--mute); font-size: .95rem } .wty b, .wty span { overflow-wrap: anywhere } .wty em { display: inline-block; margin-right: .16em; font-style: normal; font-size: clamp(1.6rem, 4.4vw, 2.7rem); font-weight: 740; letter-spacing: -.035em; line-height: 1.05; color: var(--hot-ink) } @media (max-width: 359px) { .wty em { font-size: 1.32rem } } .wty em.long { font-size: 1.15rem; letter-spacing: -.01em; line-height: 1.2 } .wty b { font-size: 1.1rem; font-weight: 680 } .wty span { color: var(--mute); font-size: .92rem; line-height: 1.35 }
+
+/* ── бараа ── */
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 30px; margin-bottom: 26px } .head > div { display: grid; gap: 10px }
+.find { display: flex; align-items: center; gap: 12px; flex: 1 1 280px; max-width: 420px; min-height: 52px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--field); color: var(--mute); text-align: left } .find:hover { box-shadow: inset 0 0 0 2px var(--hot-ink) }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 22px } .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad); min-width: 0; max-width: calc(100% + var(--pad) * 2) } .chips::-webkit-scrollbar { display: none }
+.chip { flex: none; min-height: 44px; padding: 0 17px; border-radius: 999px; font-weight: 600; font-size: .97rem; background: rgba(127, 150, 170, .14); white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; transition: background-color .2s, color .2s, transform .45s var(--spring-b) } .chip:active { transform: scale(.95); transition: transform .1s } .chip[aria-pressed=true] { background: var(--ink); color: var(--bg) } .picked { display: flex; flex-wrap: wrap; gap: 8px } .picked .ic { width: 1em }
+.only { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; font-weight: 600; cursor: pointer } .only input { appearance: none; -webkit-appearance: none; width: 50px; height: 30px; border-radius: 99px; background: rgba(127, 150, 170, .32); position: relative; margin: 0; cursor: pointer; transition: background-color .25s } .only input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); transition: transform .4s var(--spring-b) } .only input:checked { background: var(--hot) } .only input:checked::after { transform: translateX(20px) }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 26px) } .none { grid-column: 1 / -1; padding: 40px 0; display: grid; justify-items: center; gap: 16px; color: var(--mute); text-align: center }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 96px } .art { position: relative; aspect-ratio: 16 / 11.4; border-radius: var(--r-m); overflow: hidden; background: radial-gradient(75% 70% at 50% 42%, var(--tile1), var(--tile2)); display: grid; place-items: center; transition: box-shadow .3s, transform .5s var(--spring) } .art img { width: 100%; height: 100%; object-fit: contain; padding: 4%; transform: translate(var(--px, 0), var(--py, 0)) scale(var(--z, 1)); transition: transform .5s var(--spring) } .art.up img { padding: 0; mix-blend-mode: multiply } .art svg { width: 34%; height: 50%; color: #5d7386; stroke-width: 1.1 }
+@media (hover: hover) { .card:hover .art { box-shadow: 0 22px 44px -18px var(--shade); transform: translateY(-4px) } .card:hover .art img { --z: 1.05 } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .card .art { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70% } @keyframes rise { from { opacity: .25; scale: .93 } } } }
+.card.out .art img { opacity: .5; filter: grayscale(1) } .card .txt { padding: 14px 4px 6px; display: flex; flex-direction: column; flex: 1; gap: 3px } .cat { color: var(--mute); font-size: .9rem; line-height: 1.3 } .card h3 { font-size: clamp(1.04rem, 2.3vw, 1.32rem); overflow-wrap: anywhere } .card h3 button { font-weight: inherit; letter-spacing: inherit; line-height: inherit; text-align: left } .card h3 button::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-m) } .card h3 button:focus-visible { outline: 0 } .card h3 button:focus-visible::after { outline: 3px solid var(--hot-ink); outline-offset: 4px }
+.card .specs { display: none; color: var(--mute); font-size: .95rem; line-height: 1.45; margin-top: 3px } .meta { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 12px } .price { font-weight: 720; font-size: clamp(1.08rem, 2.4vw, 1.34rem); letter-spacing: -.015em; white-space: nowrap } .price.ask { font-size: .95rem; font-weight: 600; letter-spacing: 0; white-space: normal; color: var(--mute) }
+.stock { font-size: .93rem; font-weight: 640; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; color: var(--mute) } .stock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor } .stock.ok { color: var(--ok) } .stock.no { color: var(--no) } .stock.wait { color: var(--wait) } .card.hit .art { outline: 3px solid var(--hot); outline-offset: 4px }
+@media (min-width: 700px) { .card .specs { display: block } } @media (min-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px } }
+
+/* ── яагаад, заавар, хаяг ── */
+.why { background: var(--bg2) } .why .wrap { display: grid; gap: 34px } .why ul { display: grid; gap: 0 clamp(28px, 6vw, 80px) } .why li { padding: 20px 0; border-top: 1px solid var(--line); display: grid; gap: 6px; align-content: start } .why p, .steps p { color: var(--mute); white-space: pre-line } @media (min-width: 800px) { .why .wrap { grid-template-columns: .8fr 1.4fr } .why ul { grid-template-columns: 1fr 1fr } .why li { padding: 24px 0 34px } }
+.steps ol { counter-reset: n; display: grid; gap: 26px; margin-top: 34px } .steps li { counter-increment: n; display: grid; grid-template-columns: 52px 1fr; gap: 0 16px } .steps li::before { content: counter(n); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; font-weight: 720; color: var(--hot-ink); box-shadow: inset 0 0 0 2px var(--hot-ink); grid-row: span 2 } .steps h3 { align-self: end } .steps li:not(:has(p)) h3, .steps li:not(:has(h3)) p { align-self: center; grid-row: span 2 } @media (min-width: 800px) { .steps ol { grid-template-columns: repeat(var(--n, 3), 1fr); gap: 30px } }
+.visit { background: var(--bg2) } .visit .wrap { display: grid; gap: 34px clamp(30px, 7vw, 100px) } .visit dl { display: grid; gap: 0 } .visit dl div { display: grid; grid-template-columns: 5.4em 1fr; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line) } .visit dt { color: var(--mute) } .visit dd { font-weight: 620; overflow-wrap: anywhere } .visit .l { display: grid; gap: 20px; align-content: start } @media (min-width: 800px) { .visit .wrap { grid-template-columns: 1.1fr 1fr } }
+footer { padding: 30px 0 34px; color: var(--mute); font-size: .93rem } footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px }
+
+/* ── жишээ: «утаснаасаа удирдана» ── */
+.maker { overflow: clip; background: linear-gradient(115deg, #2a0f3f, #7a1a52 46%, #d8541f 88%, #f19a3a); color: #fff } .maker .wrap { display: grid; gap: 30px; padding-block: clamp(48px, 7vw, 76px) 0; justify-items: center } .mtxt { display: grid; gap: 16px } .maker .lead { color: #fff } .maker .btn.tint { background: #fff; color: #2a0f3f; box-shadow: none } .maker .btn.line { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7) } .mphone { display: block; width: min(270px, 72vw); height: 330px; overflow: hidden; border-radius: 38px 38px 0 0; padding: 10px 10px 0; background: #05080c; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .28), 0 30px 70px -10px rgba(0, 0, 0, .6) } .mphone img { border-radius: 29px 29px 0 0; width: 100%; height: auto; background: #f3f5f7 }
+@media (min-width: 800px) { .maker .wrap { grid-template-columns: 1.3fr 1fr; align-items: center } .mtxt { padding-bottom: clamp(48px, 7vw, 76px) } .mphone { align-self: end; height: 400px; width: 300px } }
+
+/* ── цонх: барааны дэлгэрэнгүй, нэр бичих ── утсанд доороос, том дэлгэцэд голд нь */
+html.still { overflow: hidden; scrollbar-gutter: stable } dialog { color: inherit; border: 0; padding: 0; margin: 0; max-width: none; max-height: none } dialog::backdrop { background: rgba(2, 7, 12, .62); transition: opacity .35s, overlay .35s allow-discrete, display .35s allow-discrete; opacity: 0 } dialog[open]::backdrop { opacity: 1 } @starting-style { dialog[open]::backdrop { opacity: 0 } }
+.sheet { position: fixed; inset: auto 0 0; width: 100%; max-height: 92dvh; overflow: hidden; background: var(--glass-solid); border-radius: var(--r-l) var(--r-l) 0 0; translate: 0 calc(100% + 20px); transition: translate .5s var(--spring), scale .5s var(--spring), opacity .25s, overlay .5s allow-discrete, display .5s allow-discrete } .sheet[open] { display: flex; flex-direction: column; translate: 0 var(--dy, 0px) } .sheet.drag { transition: none } @starting-style { .sheet[open] { translate: 0 calc(100% + 20px) } }
+.sheet .in { overflow-y: auto; overscroll-behavior: contain; min-height: 0 } .sheet .x { position: absolute; z-index: 3; top: 12px; right: 12px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; --glass: rgba(255, 255, 255, .7); color: #10202e } .grab { position: absolute; z-index: 3; left: 0; right: 70px; top: 0; height: 54px; touch-action: none; cursor: grab } .grab::after { content: ""; position: absolute; left: calc(50% + 35px); top: 9px; width: 40px; height: 5px; border-radius: 9px; margin-left: -20px; background: rgba(90, 110, 128, .5) }
+.item .art { border-radius: 0; aspect-ratio: 16 / 10.4 } .item .art img { padding: 7% 5% 3% } .itxt { padding: 20px var(--pad) 26px; display: grid; gap: 14px } .itxt h2 { font-size: clamp(1.8rem, 4.6vw, 2.5rem) } .itxt .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px } .itxt .price { font-size: 1.7rem } .itxt .price.ask { font-size: 1.05rem } .itxt .stock { font-size: 1rem } .itxt .spec { margin-top: 2px } .spec div { display: grid; grid-template-columns: minmax(8.5em, .9fr) 1.1fr; gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.35 } .spec dt { color: var(--mute) } .spec dd { font-weight: 600; overflow-wrap: anywhere } .spec .one { grid-template-columns: 1fr } .src { color: var(--mute); font-size: .88rem }
+.buy { flex: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px var(--pad) max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--glass-solid) } .buy .btn { flex: 1 1 150px; padding: 0 16px; white-space: nowrap }
+.ner { padding: 34px var(--pad) max(26px, env(safe-area-inset-bottom)); display: grid; gap: 14px } .ner h2 { font-size: 1.9rem; padding-right: 50px } .field { display: grid; gap: 7px; font-weight: 600 } .field input { min-height: 54px; border: 0; border-radius: 16px; padding: 0 16px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--field); font-size: 1.06rem; font-weight: 400; width: 100%; min-width: 0 } .field input:focus { outline: 0; box-shadow: inset 0 0 0 2.5px var(--hot-ink) } .err { min-height: 1.5em; font-weight: 600; color: var(--hot-ink); overflow-wrap: anywhere }
+@media (min-width: 760px) { .sheet { inset: 0; margin: auto; width: min(980px, calc(100% - 60px)); height: fit-content; max-height: min(720px, calc(100dvh - 60px)); border-radius: var(--r-l); translate: 0 14px; scale: .96; opacity: 0 } .sheet[open] { translate: 0 0; scale: 1; opacity: 1 } @starting-style { .sheet[open] { translate: 0 14px; scale: .96; opacity: 0 } } .sheet.small { width: min(480px, calc(100% - 60px)) } .grab { display: none }
+  .sheet.item[open] { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: minmax(0, 1fr) auto } .sheet.item .in { display: contents } .sheet.item .art { grid-row: 1 / 3; aspect-ratio: auto; height: 100%; min-height: 480px; --z: 1.18 } .itxt { overflow-y: auto; padding: 34px 34px 20px; align-content: start } .itxt h2 { padding-right: 46px } .buy { padding: 14px 34px 20px } .sheet .x { --glass: rgba(127, 150, 170, .18); color: var(--ink) } }
+.toast { position: fixed; z-index: 90; left: 50%; bottom: 96px; translate: -50% 24px; opacity: 0; pointer-events: none; width: max-content; max-width: min(92vw, 460px); padding: 14px 22px; border-radius: 22px; font-weight: 600; text-align: center; background: var(--glass-solid); transition: translate .5s var(--spring), opacity .25s } .toast.on { opacity: 1; translate: -50% 0 } @media (min-width: 900px) { .toast { bottom: 34px } }
+
+/* ── хажуугийн цэс: хайлт, ангилал, брэнд ── */
+.menu { position: fixed; inset: 0 auto 0 0; width: min(92vw, 410px); height: 100dvh; overflow: hidden; background: var(--glass-solid); translate: -103% 0; transition: translate .45s var(--spring), overlay .45s allow-discrete, display .45s allow-discrete } .menu[open] { translate: 0 0; display: flex; flex-direction: column } @starting-style { .menu[open] { translate: -103% 0 } }
+.mhead { display: flex; align-items: center; justify-content: space-between; padding: max(12px, env(safe-area-inset-top)) 10px 4px 20px } .mhead h2 { font-size: 1.35rem; letter-spacing: -.02em } .mfind { position: relative; margin: 4px 16px 12px } .mfind .ic { position: absolute; left: 17px; top: 16px; color: var(--mute); pointer-events: none } .mfind input { width: 100%; height: 52px; border: 0; border-radius: 999px; padding: 0 16px 0 48px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--field); font-size: 1rem; -webkit-appearance: none; appearance: none } .mfind input:focus { outline: 0; box-shadow: inset 0 0 0 2.5px var(--hot-ink) } .mfind input::placeholder { color: var(--mute); opacity: 1 }
+.mbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 18px } .mcat { border-top: 1px solid var(--line) } .mcat summary { display: flex; align-items: center; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; font-weight: 640 } .mcat summary::-webkit-details-marker { display: none } .mcat i, .mchip i { font-style: normal; font-weight: 600; color: var(--mute) } .mcat summary i { margin-left: auto } .mcat summary::after { content: ""; width: 8px; height: 8px; margin-right: 5px; border: solid var(--mute); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s } .mcat[open] summary::after { transform: translateY(2px) rotate(-135deg) } .mcat > :last-child { margin-bottom: 10px }
+.mrow { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 64px; padding: 6px; border-radius: 16px; text-align: left } .mrow:hover, .mall:hover { background: rgba(127, 150, 170, .13) } .mrow .pic { flex: none; width: 74px; height: 52px; border-radius: 12px; overflow: hidden; background: linear-gradient(var(--tile1), var(--tile2)); display: grid; place-items: center; color: #5d7386 } .mrow .pic img { width: 100%; height: 100%; object-fit: contain } .mrow b { display: block; font-weight: 640; line-height: 1.25 } .mrow small { display: flex; flex-wrap: wrap; gap: 1px 12px; font-size: .92rem; color: var(--mute) } .mrow .stock { font-size: inherit }
+.mall { display: flex; align-items: center; width: 100%; min-height: 46px; padding: 0 8px; border-radius: 12px; color: var(--hot-ink); font-weight: 640 } .msub { margin: 22px 0 8px; font-size: 1rem; font-weight: 640; color: var(--mute); letter-spacing: 0 } .mchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px } .mchip { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 17px; border-radius: 999px; background: rgba(127, 150, 170, .14); font-weight: 620 } .mnone { margin: 14px 0; color: var(--mute) } .mfoot { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line) } .mfoot .btn { padding: 0 10px; font-size: .97rem } .finding .mfoot { display: none }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; scroll-behavior: auto !important } }
+</style>
+<script src="config.js"></script>
+<script src="jishee.js"></script>
+</head>
+<body>
+<noscript><p class="nojs">Энэ хуудсыг үзэхийн тулд хөтчийнхөө JavaScript-ийг асаана уу.</p></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+</svg>
+
+<header class="nav"><div class="bar glass">
+  <a class="brand" id="brand" href="#top"><span id="logo"></span><span id="shopName"></span></a>
+  <nav aria-label="Үндсэн цэс"><a href="#baraa" id="navBaraa"></a><a href="#yagaad" id="navWhy"></a><a href="#hayag" id="navVisit"></a></nav>
+  <button class="round" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a class="btn tint" data-act="call" href="#hayag"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span id="phoneTop"></span></a>
+</div></header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <img class="night" id="night" src="img/shono.webp" width="1920" height="1080" alt="" fetchpriority="high"><div class="veil"></div>
+      <div class="lens" id="lens" aria-hidden="true"><div class="win"><img id="heat" alt=""><svg viewBox="0 0 200 200"><path d="M100 10v66M100 124v66M10 100h66M124 100h66M96 40h8M96 58h8M96 142h8M96 160h8M40 96v8M58 96v8M142 96v8M160 96v8"/><circle cx="100" cy="100" r="1.6" fill="#ff7a1a" stroke="none"/></svg><i class="lock" id="lock"></i></div><p class="hud" id="hud"></p></div>
+      <div class="spots" id="spots"></div>
+    </div>
+    <div class="wrap htxt"><p class="eyebrow" id="eyebrow"></p><h1 id="heroTitle"></h1><p class="lead" id="heroText"></p>
+      <div class="cta"><a class="btn tint" href="#baraa" id="browse"></a><a class="btn glass" data-act="call" href="#hayag"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span id="callHero"></span></a></div><p class="hint" id="hint"></p></div>
+  </section>
+
+  <section class="wty" id="wty" aria-labelledby="wtyT"><div class="wrap"><h2 id="wtyT" hidden></h2><ul id="wtyList"></ul></div></section>
+
+  <section id="baraa"><div class="wrap">
+    <div class="head"><div><h2 id="productsTitle"></h2><p class="lead" id="productsLead"></p></div><button class="find" id="findBtn" type="button" aria-haspopup="dialog" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span id="findText"></span></button></div>
+    <div class="tools"><div class="chips" id="cats" role="group" aria-label="Ангилал"></div><label class="only"><input type="checkbox" id="onlyStock" role="switch"><span id="onlyText"></span></label><div class="picked" id="picked" hidden></div></div>
+    <p class="cat" id="count" aria-live="polite" style="margin-bottom:16px"></p><ul class="grid" id="grid"></ul>
+  </div></section>
+
+  <section class="why" id="yagaad"><div class="wrap"><h2 id="whyTitle"></h2><ul id="why"></ul></div></section>
+  <section class="steps" id="zaavar"><div class="wrap"><h2 id="stepsTitle"></h2><ol id="steps"></ol></div></section>
+  <section class="visit" id="hayag"><div class="wrap">
+    <div class="l"><h2 id="visitTitle"></h2><p class="lead" id="visitNote"></p><div class="cta"><a class="btn tint" data-act="call" href="#hayag"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span id="callVisit"></span></a><a class="btn line" data-act="chat" href="#hayag"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Messenger</span></a><a class="btn line" data-act="map" href="#hayag"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span id="mapText"></span></a></div></div>
+    <dl><div><dt id="lPhone"></dt><dd id="phoneInfo"></dd></div><div><dt id="lAddr"></dt><dd id="addr"></dd></div><div><dt id="lHours"></dt><dd id="hours"></dd></div><div id="delRow"><dt id="lDel"></dt><dd id="delivery"></dd></div></dl>
+  </div></section>
+</main>
+<footer><div class="wrap"><span id="foot"></span><span id="footPhone"></span></div></footer>
+
+<nav class="dock glass" aria-label="Доод цэс"><a href="#baraa"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span id="dockBaraa"></span></a><button type="button" id="dockFind"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span id="dockFindT"></span></button><a class="tint" data-act="call" href="#hayag"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><span id="dockCall"></span></a></nav>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetT"></dialog>
+<dialog class="menu" id="menu" aria-labelledby="menuTitle">
+  <div class="mhead"><h2 id="menuTitle"></h2><button class="round" id="menuX" type="button" aria-label="Хаах"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <form class="mfind" id="menuForm" role="search"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="menuQ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="60"></form>
+  <div class="mbody" id="menuBody"><div id="menuList"></div><div id="menuHits" hidden><p class="msub" id="menuCount" aria-live="polite"></p><div id="menuHitList"></div></div></div>
+  <div class="mfoot"><button class="btn line" id="mAll" type="button"></button><button class="btn tint" id="mStock" type="button"></button></div>
+</dialog>
+<div class="toast glass" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const C = window.CONFIG, U = C.ui, S = C.scope, demo = !!C.demo, $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), ic = k => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let shop = C.shop, ready = false, off = false, ALL = [], brand = '', cat = '', q = '';              // бараа ба сонгосон шүүлтүүр ('' — бүгд)
+  const set = (id, text) => { const e = $(id); e.textContent = text; e.hidden = !text; }, last = {}, fill = (id, html) => { if (last[id] !== html) $(id).innerHTML = last[id] = html; };   // ижил бол дахин зурахгүй: анивчихгүй
+  const safeImg = u => /^(https?:\/\/|img\/|data:image\/)/i.test(u || '') ? u : '';
+
+  // ── мэдэгдэл, товчны үйлдэл ── жишээ горимд хэн рүү ч залгахгүй
+  let toastT; const toast = t => { const e = $('toast'); ($$('dialog[open]').pop() || document.body).append(e); e.textContent = t; void e.offsetWidth; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 3800); };
+  const normPhone = s => { let d = String(s || '').replace(/\D/g, ''); if (d.length === 11 && d.startsWith('976')) d = d.slice(3); return d; }, https = u => /^https:\/\/\S+$/i.test(u || '') ? u : '';
+  let phone = '', links = {};
+  function paintActs(r = document) { for (const a of $$('[data-act]', r)) { const h = links[a.dataset.act]; a.hidden = a.dataset.act === 'chat' && !h && !demo; if (h) { a.href = h; a.removeAttribute('aria-disabled'); if (a.dataset.act !== 'call') { a.target = '_blank'; a.rel = 'noopener'; } } else { a.setAttribute('href', '#hayag'); if (demo || a.dataset.act === 'chat') a.removeAttribute('aria-disabled'); else a.setAttribute('aria-disabled', 'true'); } } }
+  addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-act]'); if (!a) return; const k = a.dataset.act;
+    if (demo) { e.preventDefault(); toast(U[{ call: 'demoCall', chat: 'demoChat', map: 'demoMap' }[k]]); return; }
+    if (k === 'chat' && a.dataset.t && navigator.clipboard) navigator.clipboard.writeText(U.msg.replace('{t}', a.dataset.t)).then(() => toast(U.copied), () => {});
+  });
+
+  // ── бичвэр ── config.js-ийн анхны үг; эзэн админы «Бичвэр» хэсэгт өөрчилсөн бол түүгээр. Хоосолсон бичвэр сайтад гарахгүй
+  const BASE = JSON.parse(JSON.stringify({ hero: C.hero, ui: C.ui, delivery: C.delivery, why: C.why, steps: C.steps })); BASE.name = C.shop.name;
+  const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.6" fill="#0a1622" stroke="#94a9bb" stroke-width="2.2"/><path d="M5.2 21 12 13.2l4 4.6 3.4-3.2 7.2 6.6A12 12 0 0 1 5.2 21z" fill="#ff7a1a"/><circle cx="20.6" cy="9.4" r="1.7" fill="#fff"/></svg>';
+  $('logo').innerHTML = C.shop.logo ? `<img src="${esc(C.shop.logo)}" alt="">` : MARK;
+  const two = (h, p) => (h ? `<h3>${esc(h)}</h3>` : '') + (p ? `<p>${esc(p)}</p>` : '');
+  function name(n) { C.shop.name = n; set('shopName', n); $('brand').classList.toggle('long', n.length > 15); }
+  function applyTexts(t) {
+    t = t && typeof t === 'object' ? t : {};
+    const str = (k, d) => typeof t[k] === 'string' ? t[k] : d, list = (k, d) => Array.isArray(t[k]) ? t[k].filter(x => x && (x.title || x.text)) : d;
+    for (const k in BASE.hero) C.hero[k] = str('hero.' + k, BASE.hero[k]);
+    for (const k in BASE.ui) U[k] = str('ui.' + k, BASE.ui[k]);
+    C.delivery = str('delivery', BASE.delivery); C.why = list('why', BASE.why); C.steps = list('steps', BASE.steps); name(str('shop.name', BASE.name));
+    set('eyebrow', C.hero.eyebrow); set('heroTitle', C.hero.title); set('heroText', C.hero.text); set('browse', U.browse); set('callHero', U.call);
+    for (const [id, k] of [['navBaraa', 'productsTitle'], ['navWhy', 'navWhy'], ['navVisit', 'address'], ['productsTitle', 'productsTitle'], ['productsLead', 'productsLead'], ['onlyText', 'onlyStock'], ['findText', 'menuSearch'], ['whyTitle', 'whyTitle'], ['stepsTitle', 'stepsTitle'], ['visitTitle', 'visitTitle'], ['visitNote', 'visitNote'],
+      ['lPhone', 'phone'], ['lAddr', 'address'], ['lHours', 'hours'], ['callVisit', 'callShort'], ['mapText', 'map'], ['dockBaraa', 'productsTitle'], ['dockCall', 'callShort'], ['dockFindT', 'find'], ['lDel', 'delivery'], ['menuTitle', 'menuTitle'], ['mAll', 'menuAll'], ['mStock', 'onlyStock']]) set(id, U[k]);
+    set('delivery', C.delivery); $('delRow').hidden = !C.delivery; $('menuBtn').setAttribute('aria-label', U.menuTitle); menuQ.placeholder = U.menuSearch; menuQ.setAttribute('aria-label', U.menuSearch);
+    fill('why', C.why.map(w => `<li>${two(w.title, w.text)}</li>`).join('')); $('yagaad').hidden = $('navWhy').hidden = !C.why.length;
+    fill('steps', C.steps.map(w => `<li>${two(w.title, w.text)}</li>`).join('')); $('steps').style.setProperty('--n', C.steps.length === 4 ? 2 : clamp(C.steps.length, 1, 3)); $('zaavar').hidden = !C.steps.length;
+    applyShop(shop); applyBrands(C.brands); scope.show(); if (ready) render();
+  }
+  function applyShop(s) {
+    shop = s; const num = normPhone(s.phone) || normPhone(C.shop.phone); phone = num.replace(/^(\d{4})(\d{4})$/, '$1-$2');
+    links = demo ? {} : { call: /[1-9]/.test(num) && 'tel:+976' + num, chat: https(s.messenger), map: https(s.mapUrl) };
+    set('phoneTop', phone); set('phoneInfo', phone); set('addr', s.address || U.askInfo); set('hours', s.hours || U.askInfo); paintActs();
+    set('foot', '© ' + new Date().getFullYear() + ' ' + C.shop.name); set('footPhone', U.phone + ': ' + phone + (s.email ? ' · ' + s.email : ''));
+  }
+  function applyBrands(list) {
+    C.brands = list; set('wtyT', U.warrantyTitle); $('wtyT').hidden = true;
+    fill('wtyList', list.map(b => `<li><button type="button" data-brand="${esc(b.name)}">${b.warranty ? `<p><em${b.warranty.length > 8 ? ' class="long"' : ''}>${esc(b.warranty)}</em>${/баталгаа/i.test(b.warranty) ? '' : ` <i>${esc(U.warranty.toLowerCase())}</i>`}</p>` : ''}<b>${esc(b.name)}</b>${b.note ? `<span>${esc(b.note)}</span>` : ''}</button></li>`).join(''));
+    $('wtyList').style.setProperty('--n', Math.min(list.length, 3) || 1); $('wty').hidden = !list.length;
+  }
+  $('wtyList').addEventListener('click', e => { const b = e.target.closest('[data-brand]'); if (b) pick({ brand: b.dataset.brand }); });
+
+  // ── нүүр: дулааны дуран ── хоёр зураг яг давхацна, линзэн доторх нь Z дахин томорно. Зөвхөн transform хөдөлнө (хуучин утсанд ч хөнгөн)
+  const scope = (() => {
+    const stage = $('stage'), night = $('night'), lens = $('lens'), heat = $('heat'), lock = $('lock'), hud = $('hud'), spots = $('spots'), Z = 1.55;
+    const p = { x: 0, y: 0, vx: 0, vy: 0 }, to = { x: 0, y: 0 }; let W = 0, H = 0, iw = 1, ih = 1, ox = 0, oy = 0, R = 100, resp = .3, raf = 0, prev = 0, on = false, seen = true, hold = 0, step = 0, T = [], cur = null, own = '', bad = false;
+    const pct = v => parseFloat(getComputedStyle($('hero')).getPropertyValue(v)) / 100;
+    function measure() {
+      W = stage.clientWidth; H = stage.clientHeight; R = lens.offsetWidth / 2; const k = Math.max(W / S.w, H / S.h); iw = S.w * k; ih = S.h * k; ox = (W - iw) * pct('--hx'); oy = (H - ih) * pct('--hy'); heat.style.width = iw + 'px'; heat.style.height = ih + 'px';
+      T = S.targets.map(([n, x, y, r, m], i) => ({ i, n, m, x: ox + x * iw, y: oy + y * ih, r: r * iw })); T.forEach(t => { t.ok = t.x > R * .35 && t.x < W - R * .35 && t.y > R * .3 && t.y < H - R * .12; });
+      $$('button', spots).forEach(b => { const t = T[b.dataset.i], d = Math.max(44, t.r * 2.2); b.hidden = !t.ok; b.style.cssText = `width:${d}px;height:${d}px;transform:translate(${t.x - d / 2}px,${t.y - d / 2}px)`; });
+    }
+    function draw() {
+      lens.style.transform = `translate3d(${(p.x - R).toFixed(2)}px,${(p.y - R).toFixed(2)}px,0)`; heat.style.transform = `translate3d(${(R - (p.x - ox) * Z).toFixed(2)}px,${(R - (p.y - oy) * Z).toFixed(2)}px,0) scale(${Z})`;
+      let best = null, bd = 1e9; for (const t of T) { const d = Math.hypot(t.x - p.x, t.y - p.y); if (d < Math.max(t.r * 1.25, R * .3) && d < bd) { bd = d; best = t; } }
+      if (best !== cur) { cur = best; lens.classList.toggle('hit', !!cur); if (cur) { hud.textContent = `${cur.n} · ${cur.m} м`; const s = clamp(cur.r * 2.3 * Z, 34, R * 1.5); lock.style.width = lock.style.height = s + 'px'; } }
+      if (cur) { const s = parseFloat(lock.style.width) / 2; lock.style.transform = `translate(${(R + (cur.x - p.x) * Z - s).toFixed(1)}px,${(R + (cur.y - p.y) * Z - s).toFixed(1)}px)`; }
+    }
+    function loop(t) {                                                         // савлахгүй пүрш: хуруунаас бага зэрэг хоцорч зөөлөн дагана
+      const dt = Math.min(.04, (t - prev) / 1000 || .016); prev = t; const w = 2 * Math.PI / resp;
+      for (let i = 0; i < 3; i++) { const h = dt / 3; p.vx += (w * w * (to.x - p.x) - 2 * w * p.vx) * h; p.vy += (w * w * (to.y - p.y) - 2 * w * p.vy) * h; p.x += p.vx * h; p.y += p.vy * h; }
+      if (Math.abs(to.x - p.x) + Math.abs(to.y - p.y) < .15 && Math.abs(p.vx) + Math.abs(p.vy) < 2) { p.x = to.x; p.y = to.y; p.vx = p.vy = 0; draw(); raf = 0; return; }
+      draw(); raf = requestAnimationFrame(loop);
+    }
+    function go(x, y, r) { to.x = clamp(x, R * .2, W - R * .2); to.y = clamp(y, R * .2, H - R * .1); resp = r; if (calm) { p.x = to.x; p.y = to.y; draw(); return; } if (!raf) { prev = performance.now(); raf = requestAnimationFrame(loop); } }
+    // Хэн ч хүрээгүй үед өөрөө эргэж харна; нүүр хэсэг харагдахгүй, цонх нээлттэй бол зогсоно
+    function wander() { clearTimeout(hold); if (calm || !on || own) return; if (seen && !document.hidden && !document.querySelector('dialog[open]')) { const way = S.path.map(i => T[i]).filter(t => t && t.ok); if (way.length) { const t = way[step++ % way.length]; go(t.x, t.y, 1.5); } } hold = setTimeout(wander, 3600); }
+    const rest = ms => { clearTimeout(hold); hold = setTimeout(wander, ms); };
+    const at = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    $('hero').addEventListener('pointermove', e => { if (!on || own) return; const [x, y] = at(e); if (e.pointerType === 'mouse') { if (y < H) go(x, y, .22); } else if (stage.contains(e.target)) go(x, y - R * .3, .2); rest(2600); }, { passive: true });
+    stage.addEventListener('pointerdown', e => { if (!on || own || e.pointerType === 'mouse') return; const [x, y] = at(e); go(x, y - R * .3, .34); rest(3200); }, { passive: true });
+    $('hero').addEventListener('pointerleave', () => { if (on) rest(900); });
+    spots.addEventListener('focusin', e => { const t = T[e.target.dataset.i]; if (t && on) { go(t.x, t.y, .5); rest(6000); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .15 }).observe(stage);
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (own) return; const f = cur ? cur.i : S.path[0]; measure(); const t = T[f] && T[f].ok ? T[f] : T.find(q_ => q_.ok) || { x: W / 2, y: H / 2 }; p.x = to.x = t.x; p.y = to.y = t.y; cur = null; draw(); }, 120); });
+    function start() { measure(); const t = T[S.path[0]].ok ? T[S.path[0]] : T.find(q_ => q_.ok) || { x: W / 2, y: H / 2 }; p.x = to.x = t.x; p.y = to.y = t.y; step = 1; on = true; cur = null; draw(); lens.classList.add('on'); rest(2600); }
+    spots.innerHTML = [0, 1, 8, 9].filter(i => S.targets[i]).map(i => `<button type="button" data-i="${i}" aria-label="${esc(S.targets[i][0])}, ${S.targets[i][4]} метр"></button>`).join('');
+    night.addEventListener('error', () => { if (own) { bad = own; show(); } });
+    // Эзэн админаас өөрийн зураг тавибал дуран нуугдаж, тэр зураг бүтэн дэлгэцээр гарна
+    function show() {
+      const mine = safeImg(C.hero.image), next = mine && mine !== bad ? mine : ''; if (next === own && night.alt) return; own = next; $('hero').classList.toggle('own', !!own); spots.hidden = !!own; night.alt = own ? C.hero.title : S.alt;
+      if ((night.getAttribute('src') || '') !== (own || S.night)) night.src = own || S.night;
+      if (own) { on = false; lens.classList.remove('on'); clearTimeout(hold); } else if (!heat.src) { heat.onload = () => { if (!own) start(); }; heat.src = S.heat; } else if (heat.complete) start();
+      set('hint', own ? '' : fine ? U.lensMouse : U.lensTouch);
+    }
+    return { show };
+  })();
+
+  // ── каталог ──
+  const priceText = p => /\d/.test(p.price) ? String(p.price).replace(/[^\d]/g, '').replace(/\B(?=(\d{3})+$)/g, ' ') + '₮' : '';
+  const warrantyOf = p => String(p.warranty || '').trim() || (C.brands.find(b => b.name.toLowerCase() === String(p.brand || '').trim().toLowerCase()) || {}).warranty || '';   // бараанд бичээгүй бол брэндийнх
+  function stockInfo(s) {
+    const t = String(s ?? '').trim(); if (/^\d+$/.test(t)) return +t > 0 ? { cls: 'ok', text: `${U.stockYes} · ${+t} ${U.stockUnit}`, has: true } : { cls: 'no', text: U.stockNo, has: false };
+    return /захиал/i.test(t) ? { cls: 'wait', text: U.stockOrder, has: false } : { cls: 'ask', text: U.stockAsk, has: false };
+  }
+  const pic = (p, alt = '', eager) => safeImg(p.image) ? `<img src="${esc(p.image)}" alt="${esc(alt)}" width="760" height="475" decoding="async"${eager ? '' : ' loading="lazy"'}>` : ic('box'), own = p => /^img\//.test(p.image || '') ? '' : safeImg(p.image) ? ' up' : '';   // эзний оруулсан зураг цагаан дэвсгэртэй байж болно: хавтантай уусгана
+  const priceHtml = p => { const t = priceText(p); return `<span class="price${t ? '' : ' ask'}">${t || esc(U.askPrice)}</span>`; }, stockHtml = p => { const s = stockInfo(p.stock); return `<span class="stock ${s.cls}">${esc(s.text)}</span>`; };
+  function render() {
+    $$('.tools, #count, #findBtn').forEach(e => e.classList.toggle('gone', off));
+    if (off) { fill('grid', `<li class="none"><p>${esc(U.offline)}</p><div class="cta"><a class="btn tint" data-act="call" href="#hayag">${ic('call')}${esc(U.callShort)}</a><button class="btn line" type="button" data-retry>${esc(U.retry)}</button></div></li>`); return paintActs($('grid')); }
+    const cs = [...new Set(ALL.map(p => p.category).filter(Boolean))]; if (cat && !cs.includes(cat)) cat = '';
+    fill('cats', ['', ...cs].map(v => `<button class="chip" type="button" data-cat="${esc(v)}">${esc(v || U.all)}</button>`).join('')); $$('.chip', $('cats')).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+    const only = $('onlyStock').checked, found = q ? hits(q) : ALL, list = ALL.filter(p => (!brand || p.brand === brand) && (!cat || p.category === cat) && (!only || stockInfo(p.stock).has) && found.includes(p));
+    const tags = [brand && [brand, () => { brand = ''; }], q && [`«${q}»`, () => { q = ''; }]].filter(Boolean); $('picked').hidden = !tags.length;
+    $('picked').innerHTML = tags.map(([s]) => `<button class="chip" type="button" aria-label="${esc(s)}: шүүлтүүрийг арилгах">${esc(s)}${ic('x')}</button>`).join(''); $$('.chip', $('picked')).forEach((b, i) => b.onclick = () => { tags[i][1](); render(); });
+    set('count', `${U.countUnit} ${list.length}`);
+    fill('grid', list.length ? list.map(p => `<li class="card${stockInfo(p.stock).cls === 'no' ? ' out' : ''}" data-i="${ALL.indexOf(p)}"><div class="art${own(p)}">${pic(p, p.name)}</div><div class="txt"><p class="cat">${esc(p.category)}</p><h3><button type="button" aria-haspopup="dialog">${esc(p.name)}</button></h3><ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul><div class="meta">${priceHtml(p)}${stockHtml(p)}</div></div></li>`).join('')
+      : `<li class="none"><p>${esc(U.empty)}</p><button class="btn line" type="button" data-all>${esc(U.menuAll)}</button></li>`);
+    if (menu.open) { drawMenu(); drawHits(); }
+  }
+  $('cats').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.cat; render(); $$('.chip', $('cats')).find(x => x.dataset.cat === cat)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); });
+  $('onlyStock').addEventListener('change', render);
+  $('grid').addEventListener('click', e => { if (e.target.closest('[data-all]')) return pick({}); if (e.target.closest('[data-retry]')) return load(); const c = e.target.closest('.card'); if (c) openItem(ALL[c.dataset.i], $('button', c)); });
+  if (fine && !calm) { $('grid').addEventListener('pointermove', e => { const c = e.target.closest('.card'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 14 + 'px'); c.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 10 + 'px'); }, { passive: true }); $('grid').addEventListener('pointerout', e => { const c = e.target.closest('.card'); if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--px'); c.style.removeProperty('--py'); } }); }
+
+  // ── цонх ── утсанд доороос гарч, чирж хаана
+  const sheet = $('sheet'), menu = $('menu'), menuQ = $('menuQ'), show = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); root.classList.add('still'); }, hide = d => { if (d.close) d.close(); else { d.removeAttribute('open'); unlock(); } }, unlock = () => { if (!$$('dialog[open]').length) root.classList.remove('still'); };
+  function openSheet(html, cls = '') { sheet.className = 'sheet ' + cls; sheet.style.removeProperty('--dy'); sheet.innerHTML = `<div class="grab"></div><button class="x glass" type="button" aria-label="Хаах" data-x>${ic('x')}</button>${html}`; if (!sheet.open) show(sheet); const b = $$('.in', sheet)[0]; if (b) b.scrollTop = 0; }
+  function openItem(p) {
+    const st = stockInfo(p.stock), w = warrantyOf(p), det = Array.isArray(p.details) ? p.details : [], rows = det.map(([k, v]) => k && v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : `<div class="one"><dd>${esc(k || v)}</dd></div>`).join('') || p.specs.map(s => `<div class="one"><dd>${esc(s)}</dd></div>`).join('');
+    openSheet(`<div class="in"><div class="art${own(p)}">${pic(p, p.name, 1)}</div><div class="itxt"><div><p class="cat">${esc(p.category)}</p><h2 id="sheetT">${esc(p.name)}</h2></div><p class="row">${priceHtml(p)}${stockHtml(p)}</p><dl class="spec">${rows}${w ? `<div><dt>${esc(U.warranty)}</dt><dd>${esc(w)}</dd></div>` : ''}</dl>${U.specSource ? `<p class="src">${esc(U.specSource)}</p>` : ''}</div></div>
+      <div class="buy"><a class="btn tint" data-act="call" href="#hayag">${ic('call')}${esc(st.cls === 'no' ? U.askBack : U.order)}</a><a class="btn line" data-act="chat" data-t="${esc(p.name)}" href="#hayag">${ic('chat')}${esc(U.chat)}</a></div>`, 'item'); paintActs(sheet);
+  }
+  sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('[data-x]')) hide(sheet); }); for (const d of [sheet, menu]) d.addEventListener('close', unlock);
+  let dr = null; sheet.addEventListener('pointerdown', e => { if (!e.target.closest('.grab')) return; dr = { y: e.clientY, t: e.timeStamp, d: 0 }; sheet.setPointerCapture(e.pointerId); sheet.classList.add('drag'); });
+  sheet.addEventListener('pointermove', e => { if (!dr) return; dr.v = (e.clientY - dr.y - dr.d) / Math.max(1, e.timeStamp - dr.t); dr.t = e.timeStamp; dr.d = e.clientY - dr.y; sheet.style.setProperty('--dy', (dr.d > 0 ? dr.d : dr.d * .2) + 'px'); });
+  const drop = () => { if (!dr) return; const a = dr; dr = null; sheet.classList.remove('drag'); void sheet.offsetWidth; if (a.d > 130 || (a.d > 24 && a.v > .5)) hide(sheet); else sheet.style.setProperty('--dy', '0px'); }; sheet.addEventListener('pointerup', drop); sheet.addEventListener('pointercancel', drop);
+
+  // ── хайлт, ангиллын цэс ── бүгд эзний барааны жагсаалтаас: шинэ бараа, ангилал өөрөө нэмэгдэнэ
+  // Кирилл ↔ латин, ө/ү ↔ о/у, давхар үсгийг ялгахгүй: «shonhor» = Шонхор, «dulaanii» = дулааны, «3-15х50» = 3–15×50
+  const ABC = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'j', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', ө: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ү: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const fold = s => String(s || '').toLowerCase().replace(/(\d)\s*[xх×*]\s*(?=\d)/g, '$1x').replace(/[а-яёөү]/g, c => ABC[c] ?? '').replace(/th|kh|ph|c(?!h)/g, m => ({ th: 't', kh: 'h', ph: 'f' })[m] || 'k').replace(/[^a-z0-9.]+|\.(?!\d)/g, ' ').replace(/([a-z])\1+/g, '$1').trim();
+  const hayOf = p => p.hay || (p.hay = (t => [t, t + ' ' + fold((p.specs || []).join(' '))])(fold([p.brand, p.name, p.category, ...(C.also || []).filter(a => (p.name + ' ' + p.category).toLowerCase().includes(a[0])).map(a => a[1])].join(' '))));
+  function hits(s) { const w = fold(s).split(' ').filter(Boolean), by = i => ALL.filter(p => w.every(x => hayOf(p)[i].includes(x))); if (!w.length) return []; const top = by(0); return top.concat(by(1).filter(p => !top.includes(p))); }   // эхлээд нэр, ангиллаар, дараа нь үзүүлэлтээр
+  const groups = key => { const m = new Map(); for (const p of ALL) { const k = key(p); if (k) m.set(k, [...(m.get(k) || []), p]); } return m; };
+  const row = p => `<button class="mrow" type="button" data-p="${ALL.indexOf(p)}"><span class="pic">${pic(p)}</span><span><b>${esc(p.name)}</b><small>${priceText(p) ? `<span>${priceText(p)}</span>` : ''}${stockHtml(p)}</small></span></button>`, tag = (d, t, n) => `<button class="mchip" type="button" ${d}>${esc(t)}<i>${n}</i></button>`;
+  function drawMenu() {
+    $('mStock').hidden = !ALL.some(p => stockInfo(p.stock).has); if (!ALL.length) return fill('menuList', `<p class="mnone">${ready ? esc(U.empty) : 'Ачаалж байна…'}</p>`);
+    fill('menuList', [...groups(p => p.category)].map(([c, l]) => `<details class="mcat"><summary><span>${esc(c)}</span><i>${l.length}</i></summary>${l.length > 1 ? `<button class="mall" type="button" data-cat="${esc(c)}">${esc(U.menuAllIn)}</button>` : ''}${l.map(row).join('')}</details>`).join('') + `<h3 class="msub">${esc(U.menuBrands)}</h3><div class="mchips">${[...groups(p => p.brand)].map(([b, l]) => tag(`data-brand="${esc(b)}"`, b, l.length)).join('')}</div>`);
+  }
+  function drawHits() {
+    const s = menuQ.value.trim(), w = fold(s).split(' ').filter(Boolean), on = w.length > 0; menu.classList.toggle('finding', on); $('menuList').hidden = on; $('menuHits').hidden = !on; if (!on) return;
+    const list = hits(s), has = t => w.every(x => fold(t).includes(x)), tags = [...groups(p => p.category)].filter(([c]) => has(c)).map(([c, l]) => tag(`data-cat="${esc(c)}"`, c, l.length)).concat([...groups(p => p.brand)].filter(([b]) => has(b)).map(([b, l]) => tag(`data-brand="${esc(b)}"`, b, l.length)));
+    $('menuCount').textContent = `${U.countUnit} ${list.length}`; fill('menuHitList', (tags.length ? `<div class="mchips">${tags.join('')}</div>` : '') + (list.length ? list.map(row).join('') : `<p class="mnone">${esc(U.menuNone)}</p><a class="btn tint" data-act="call" href="#hayag">${ic('call')}${esc(U.callShort)}</a>`)); paintActs(menu);
+  }
+  function openMenu(find) { menuQ.value = ''; drawMenu(); drawHits(); show(menu); $('menuBody').scrollTop = 0; if (find) menuQ.focus(); }
+  function pick(f) { brand = f.brand || ''; cat = f.cat || ''; q = f.q || ''; $('onlyStock').checked = !!f.only; if (menu.open) hide(menu); render(); $('baraa').scrollIntoView(); }
+  $('menuBtn').onclick = () => openMenu(); $('findBtn').onclick = $('dockFind').onclick = () => openMenu(true); menuQ.oninput = drawHits;
+  $('menuForm').onsubmit = e => { e.preventDefault(); const s = menuQ.value.trim(); if (hits(s).length) pick({ q: s }); };
+  menu.addEventListener('click', e => { if (e.target === menu) return hide(menu); const b = e.target.closest('#menuX,#mAll,#mStock,[data-p],[data-cat],[data-brand]'), d = b ? b.dataset : {}; if (!b) return; if (b.id === 'menuX') hide(menu); else if (d.p) { hide(menu); openItem(ALL[d.p]); } else pick({ cat: d.cat, brand: d.brand, only: b.id === 'mStock' }); });
+  const vv = window.visualViewport; if (vv) vv.addEventListener('resize', () => { menu.style.height = menu.open && vv.scale < 1.01 && innerHeight - vv.height > 100 ? vv.height + 'px' : ''; });   // утасны гар гарахад сүүлийн үр дүн нуугдахгүй
+
+  // ── өнгө ── shono — шөнө (анхны), odor — өдөр, heer — хээр. ?theme=odor — хадгалахгүй урьдчилан харна
+  const BAR = { shono: '#06121d', odor: '#f3f5f7', heer: '#eef3ed' }, preview = BAR[new URLSearchParams(location.search).get('theme')];
+  function applyTheme(t) { if (!BAR[t] || preview) return; if (t === 'shono') delete root.dataset.theme; else root.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = BAR[t]; try { localStorage.setItem('dg-theme', t); } catch (e) {} }
+  if (preview) document.querySelector('meta[name=theme-color]').content = preview;
+
+  // ── өгөгдөл ── Supabase. Холбогдохгүй бол сүүлийн хадгалсан хуулбар; тэр ч байхгүй бол бараа харуулахгүй, утсаар лавлуулна
+  const SB = C.supabase || {}, CACHE = 'dg-data-v1', readCache = () => { if (demo) return null; try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); return c && Array.isArray(c.products) ? c : null; } catch (e) { return null; } };
+  const get = path => fetch(SB.url + '/rest/v1/' + path, { headers: { apikey: SB.key }, cache: 'no-store' }).then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+  async function loadData() {
+    if (SB.url && SB.key) try {
+      const [st, brands, products] = await Promise.all([get('dg_settings?select=*&id=eq.1'), get('dg_brands?select=name,note,warranty&visible=is.true&order=sort.asc,id.asc'), get('dg_products?select=*&visible=is.true&order=sort.asc,id.asc')]), s = st[0] || {};
+      const d = { theme: s.theme, texts: s.texts || {}, brands, shop: { phone: s.phone, address: s.address, hours: s.hours, mapUrl: s.map_url, email: s.email, messenger: s.messenger }, products: products.map(p => ({ brand: p.brand, name: p.name, category: p.category, specs: p.specs || [], price: p.price, stock: p.stock, image: p.image, warranty: p.warranty, details: Array.isArray(p.details) ? p.details : [] })) };
+      if (!demo) try { localStorage.setItem(CACHE, JSON.stringify(d)); } catch (e) {}
+      return d;
+    } catch (e) { console.warn('Сан уншигдсангүй: сүүлийн хуулбарыг харууллаа', e); const c = readCache(); if (c) return c; return { products: [], off: true }; }   // хуучин эсвэл зохиомол үнэ харуулахгүй: утсаар лавлуулна
+    return { products: C.products };
+  }
+  function start(d) { if (d.shop) shop = d.shop; if (d.brands) C.brands = d.brands; applyTexts(d.texts); root.classList.remove('wait'); }
+  const load = () => loadData().then(d => { if (d.theme) applyTheme(d.theme); ALL = d.products; off = !!d.off; ready = true; start(d); });
+  window.DG = { sheet: openSheet, close: () => hide(sheet), toast, calm, reload: load, rename: n => { BASE.name = n; name(n); applyShop(shop); } };
+  const cached = SB.url && SB.key ? readCache() : null; if (cached || !SB.url) start(cached || {});   // өмнө орж байсан зочинд хуулбараас шууд, анхны зочинд эзний өгөгдөл иртэл 1.5 секунд хүлээнэ
+  setTimeout(() => { if (root.classList.contains('wait') || !ready) { if (!ready && !cached) applyTexts(); } }, 1500);
+  load();
+})();
+</script>
+</body>
+</html>

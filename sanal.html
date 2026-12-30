@@ -30,6 +30,7 @@ const KINDS = [
   { k: 'shud', t: 'Шүдний эмнэлэг', d: 'Өвчтөн өвдөж байгаа шүдээ зураг дээр заагаад, тохирох цагаа утсаар ярихгүйгээр сонгоно.' },
   { k: 'salon', t: 'Гоо сайхны салон', d: 'Үйлчлүүлэгч үйлчилгээ, мастер, цагаа өөрөө сонгоод захиална.' },
   { k: 'selbeg', t: 'Авто сэлбэг', d: 'Худалдан авагч машинаа сонгоход таарах сэлбэг нь үлдэж, үнэ, үлдэгдэл нь шууд харагдана.' },
+  { k: 'delguur', t: 'Онлайн дэлгүүр', d: 'Худалдан авагч үнэ, үлдэгдлийг шууд хараад захиална. Та бараа, зураг, үнээ утаснаасаа өөрөө солино. Хуудасны доод талын «Админыг туршиж үзэх»-ийг дараад үзээрэй.' },
 ];
 const $ = s => document.querySelector(s); let cur = 0, edited = false;
 const link = () => { const n = ZAGVAR.ner($('#name').value), base = new URL(KINDS[cur].k + '/', location.href.split(/[?#]/)[0]).href; return n ? ZAGVAR.url(base, n) : base; };
@@ -40,7 +41,7 @@ function draw(force) {
   grow();
 }
 $('#kind').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cur = +b.dataset.i; draw(true); });
-$('#name').addEventListener('input', () => { const bad = $('#name').value.trim() && !ZAGVAR.ner($('#name').value); draw(true); if (bad) $('#ok').textContent = 'Нэрийг 2–36 тэмдэгтээр, үсэг тоогоор бичнэ үү.'; });
+$('#name').addEventListener('input', () => { const bad = $('#name').value.trim() && !ZAGVAR.ner($('#name').value); draw(true); if (bad) $('#ok').textContent = 'Нэрийг 2–36 тэмдэгтээр, үсэг, тоогоор бичнэ үү.'; });
 $('#msg').addEventListener('input', () => { edited = true; grow(); });
 $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#msg').value); $('#ok').textContent = 'Мессеж хуулагдлаа.'; } catch (e) { $('#msg').focus(); $('#msg').select(); $('#ok').textContent = 'Сонгогдсон мессежийг гараараа хуулна уу.'; } });
 if (navigator.share) { $('#share').hidden = false; $('#share').addEventListener('click', () => navigator.share({ text: $('#msg').value }).catch(() => {})); }
